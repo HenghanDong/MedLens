@@ -1,0 +1,19 @@
+{
+  "url": "http://127.0.0.1:8001",
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "vision_configured": false,
+    "storage": "stateless",
+    "demo_terminology": "curated synthetic-demo vocabulary; live RxNorm is optional"
+  },
+  "demo_comparison_status": 200,
+  "summary": {
+    "UNCERTAIN": 2,
+    "FREQUENCY_MISMATCH": 1,
+    "MATCH": 1
+  },
+  "text_extraction_status": 200,
+  "invalid_input_status": 422,
+  "passed": true
+}

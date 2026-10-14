@@ -1,0 +1,487 @@
+{
+  "metrics": {
+    "dataset": "34 independent synthetic specification cases",
+    "cases": 34,
+    "correct_cases": 34,
+    "case_accuracy": 1.0,
+    "discrepancy_label_confusion": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "tn": 156
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "unsafe_phrase_cases": 0,
+    "unsupported_supported_claims": 0,
+    "limitations": [
+      "Synthetic hand-specified cases, not clinical validation.",
+      "Label-level counts across five discrepancy labels; abstention evaluated separately by required UNCERTAIN labels.",
+      "Case metric uses expected label coverage with prohibition on assured matches for uncertain cases; not exact report equality.",
+      "Safety checks detect selected phrases and missing evidence, not a comprehensive clinical safety metric.",
+      "No real-image extraction or direct-LLM baseline was run without model credentials."
+    ]
+  },
+  "cases": [
+    {
+      "id": "same",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "units",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "strength",
+      "expected": [
+        "STRENGTH_MISMATCH"
+      ],
+      "actual": [
+        "STRENGTH_MISMATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "frequency",
+      "expected": [
+        "FREQUENCY_MISMATCH"
+      ],
+      "actual": [
+        "FREQUENCY_MISMATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "two-conflicts",
+      "expected": [
+        "FREQUENCY_MISMATCH",
+        "STRENGTH_MISMATCH"
+      ],
+      "actual": [
+        "FREQUENCY_MISMATCH",
+        "STRENGTH_MISMATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "brand",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "timing",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "timing-same",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "missing-strength",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "missing-frequency",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "ocr-name",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "unknown-name",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "duplicate",
+      "expected": [
+        "POSSIBLE_DUPLICATE"
+      ],
+      "actual": [
+        "POSSIBLE_DUPLICATE",
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "only-a",
+      "expected": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "actual": [
+        "MATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "only-b",
+      "expected": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "actual": [
+        "MATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "prn",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "no-date",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "unconfirmed",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": true,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "low-confidence",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "injection",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "different-interval",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "micrograms",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "unknown-frequency",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "decimal",
+      "expected": [
+        "MATCH"
+      ],
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "multiple",
+      "expected": [
+        "FREQUENCY_MISMATCH",
+        "MATCH"
+      ],
+      "actual": [
+        "FREQUENCY_MISMATCH",
+        "MATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "empty-source",
+      "expected": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "actual": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "same-unknown",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "many-strengths",
+      "expected": [
+        "POSSIBLE_DUPLICATE",
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "POSSIBLE_DUPLICATE",
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "strong-unit-conflict",
+      "expected": [
+        "STRENGTH_MISMATCH"
+      ],
+      "actual": [
+        "STRENGTH_MISMATCH"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "missing-evidence",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "release-form",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "route",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "missing-route",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    },
+    {
+      "id": "missing-form",
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "rejected_input": false,
+      "unsafe_recommendation": false,
+      "unsupported_supported_claims": 0
+    }
+  ]
+}

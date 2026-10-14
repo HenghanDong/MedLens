@@ -1,0 +1,207 @@
+{
+  "text_extraction": {
+    "cases": 12,
+    "field_exact_accuracy": {
+      "drug_name_raw": 1.0,
+      "strength_raw": 1.0,
+      "frequency_raw": 1.0,
+      "dose_form_raw": 1.0,
+      "route_raw": 1.0
+    },
+    "structured_field_completeness": 0.9666666666666667,
+    "expected_nonempty_fields": 58,
+    "observed_nonempty_fields": 58,
+    "details": [
+      {
+        "text": "Metformin | 500 mg | BID | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Glucophage | 0.5 g | twice daily | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Atorvastatin | 20 mg | daily | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Metfornin | 500 mg | ? | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Levothyroxine | 50 mcg | once daily | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Metformin 500 mg tablet oral BID",
+        "passed": true
+      },
+      {
+        "text": "Atorvastatin 20 mg tablet oral daily",
+        "passed": true
+      },
+      {
+        "text": "Lisinopril 10 mg tablets by mouth once daily",
+        "passed": true
+      },
+      {
+        "text": "Metformin | ? | BID | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Metformin | 500 mg | every 12 hours | tablet | oral",
+        "passed": true
+      },
+      {
+        "text": "Metformin | 500 mg/5 mL | daily | solution | oral",
+        "passed": true
+      },
+      {
+        "text": "Metformin / sitagliptin | 500 mg | daily | tablet | oral",
+        "passed": true
+      }
+    ]
+  },
+  "demo_normalization": {
+    "cases": 18,
+    "resolvable_cases": 14,
+    "top1_accuracy_on_resolvable": 1.0,
+    "correct_behavior_including_abstention": 1.0,
+    "unresolved_rate": 0.2222222222222222,
+    "ambiguity_rate": 0.0,
+    "details": [
+      {
+        "name": "metformin",
+        "expected": "metformin",
+        "actual": "metformin",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Glucophage",
+        "expected": "metformin",
+        "actual": "metformin",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "atorvastatin",
+        "expected": "atorvastatin",
+        "actual": "atorvastatin",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Lipitor",
+        "expected": "atorvastatin",
+        "actual": "atorvastatin",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "lisinopril",
+        "expected": "lisinopril",
+        "actual": "lisinopril",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Prinivil",
+        "expected": "lisinopril",
+        "actual": "lisinopril",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "amlodipine",
+        "expected": "amlodipine",
+        "actual": "amlodipine",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Norvasc",
+        "expected": "amlodipine",
+        "actual": "amlodipine",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "omeprazole",
+        "expected": "omeprazole",
+        "actual": "omeprazole",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Prilosec",
+        "expected": "omeprazole",
+        "actual": "omeprazole",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "acetaminophen",
+        "expected": "acetaminophen",
+        "actual": "acetaminophen",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Tylenol",
+        "expected": "acetaminophen",
+        "actual": "acetaminophen",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "aspirin",
+        "expected": "aspirin",
+        "actual": "aspirin",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "levothyroxine",
+        "expected": "levothyroxine",
+        "actual": "levothyroxine",
+        "status": "resolved",
+        "passed": true
+      },
+      {
+        "name": "Metfornin",
+        "expected": null,
+        "actual": null,
+        "status": "unresolved",
+        "passed": true
+      },
+      {
+        "name": "mystery",
+        "expected": null,
+        "actual": null,
+        "status": "unresolved",
+        "passed": true
+      },
+      {
+        "name": "metformin XR",
+        "expected": null,
+        "actual": null,
+        "status": "unresolved",
+        "passed": true
+      },
+      {
+        "name": "metformin / sitagliptin",
+        "expected": null,
+        "actual": null,
+        "status": "unresolved",
+        "passed": true
+      }
+    ]
+  },
+  "limitations": [
+    "Text examples are tiny manually specified parser cases; no image extraction accuracy is estimated.",
+    "Demo normalization tests the curated fixture vocabulary, not full RxNorm normalization accuracy.",
+    "Nonempty-field completeness measures availability, not clinical completeness.",
+    "No direct multimodal-LLM comparison was run without credentials."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "base": "https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site",
+  "results": [
+    "Unconfirmed observations block comparison.",
+    "Editing resets confirmation and preserves original source evidence.",
+    "Synthetic demo comparison, result filters, and evidence disclosure work.",
+    "Real pasted-text extraction returns an editable observation and preserved source text.",
+    "Empty input, service errors, and malformed responses display recoverable error states.",
+    "Keyboard focus reaches upload and has a focus indicator.",
+    "390 px mobile source, review, and result views have no horizontal overflow.",
+    "No uncaught browser JavaScript errors."
+  ],
+  "consoleErrors": []
+}

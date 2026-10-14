@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "scope": "Typed/transcribed source text, not image extraction",
+  "cases": [
+    {"text":"Metformin | 500 mg | BID | tablet | oral", "expected":{"drug_name_raw":"Metformin","strength_raw":"500 mg","frequency_raw":"BID","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Glucophage | 0.5 g | twice daily | tablet | oral", "expected":{"drug_name_raw":"Glucophage","strength_raw":"0.5 g","frequency_raw":"twice daily","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Atorvastatin | 20 mg | daily | tablet | oral", "expected":{"drug_name_raw":"Atorvastatin","strength_raw":"20 mg","frequency_raw":"daily","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Metfornin | 500 mg | ? | tablet | oral", "expected":{"drug_name_raw":"Metfornin","strength_raw":"500 mg","frequency_raw":null,"dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Levothyroxine | 50 mcg | once daily | tablet | oral", "expected":{"drug_name_raw":"Levothyroxine","strength_raw":"50 mcg","frequency_raw":"once daily","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Metformin 500 mg tablet oral BID", "expected":{"drug_name_raw":"Metformin","strength_raw":"500 mg","frequency_raw":"BID","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Atorvastatin 20 mg tablet oral daily", "expected":{"drug_name_raw":"Atorvastatin","strength_raw":"20 mg","frequency_raw":"daily","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Lisinopril 10 mg tablets by mouth once daily", "expected":{"drug_name_raw":"Lisinopril","strength_raw":"10 mg","frequency_raw":"once daily","dose_form_raw":"tablets","route_raw":"by mouth"}},
+    {"text":"Metformin | ? | BID | tablet | oral", "expected":{"drug_name_raw":"Metformin","strength_raw":null,"frequency_raw":"BID","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Metformin | 500 mg | every 12 hours | tablet | oral", "expected":{"drug_name_raw":"Metformin","strength_raw":"500 mg","frequency_raw":"every 12 hours","dose_form_raw":"tablet","route_raw":"oral"}},
+    {"text":"Metformin | 500 mg/5 mL | daily | solution | oral", "expected":{"drug_name_raw":"Metformin","strength_raw":"500 mg/5 mL","frequency_raw":"daily","dose_form_raw":"solution","route_raw":"oral"}},
+    {"text":"Metformin / sitagliptin | 500 mg | daily | tablet | oral", "expected":{"drug_name_raw":"Metformin / sitagliptin","strength_raw":"500 mg","frequency_raw":"daily","dose_form_raw":"tablet","route_raw":"oral"}}
+  ]
+}

@@ -1,0 +1,787 @@
+{
+  "cases": 34,
+  "passed": 34,
+  "comparison": "Exact discrepancy type sets, counts and input-rejection parity on independent synthetic fixtures; not clinical validation.",
+  "details": [
+    {
+      "id": "same",
+      "passed": true,
+      "hosted": {
+        "id": "same",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "same",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "units",
+      "passed": true,
+      "hosted": {
+        "id": "units",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "units",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "strength",
+      "passed": true,
+      "hosted": {
+        "id": "strength",
+        "types": [
+          "STRENGTH_MISMATCH"
+        ],
+        "summary": {
+          "STRENGTH_MISMATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "strength",
+        "types": [
+          "STRENGTH_MISMATCH"
+        ],
+        "summary": {
+          "STRENGTH_MISMATCH": 1
+        }
+      }
+    },
+    {
+      "id": "frequency",
+      "passed": true,
+      "hosted": {
+        "id": "frequency",
+        "types": [
+          "FREQUENCY_MISMATCH"
+        ],
+        "summary": {
+          "FREQUENCY_MISMATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "frequency",
+        "types": [
+          "FREQUENCY_MISMATCH"
+        ],
+        "summary": {
+          "FREQUENCY_MISMATCH": 1
+        }
+      }
+    },
+    {
+      "id": "two-conflicts",
+      "passed": true,
+      "hosted": {
+        "id": "two-conflicts",
+        "types": [
+          "FREQUENCY_MISMATCH",
+          "STRENGTH_MISMATCH"
+        ],
+        "summary": {
+          "STRENGTH_MISMATCH": 1,
+          "FREQUENCY_MISMATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "two-conflicts",
+        "types": [
+          "FREQUENCY_MISMATCH",
+          "STRENGTH_MISMATCH"
+        ],
+        "summary": {
+          "STRENGTH_MISMATCH": 1,
+          "FREQUENCY_MISMATCH": 1
+        }
+      }
+    },
+    {
+      "id": "brand",
+      "passed": true,
+      "hosted": {
+        "id": "brand",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "brand",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "timing",
+      "passed": true,
+      "hosted": {
+        "id": "timing",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "timing",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "timing-same",
+      "passed": true,
+      "hosted": {
+        "id": "timing-same",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "timing-same",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "missing-strength",
+      "passed": true,
+      "hosted": {
+        "id": "missing-strength",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "missing-strength",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "missing-frequency",
+      "passed": true,
+      "hosted": {
+        "id": "missing-frequency",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "missing-frequency",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "ocr-name",
+      "passed": true,
+      "hosted": {
+        "id": "ocr-name",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      },
+      "canonical": {
+        "id": "ocr-name",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      }
+    },
+    {
+      "id": "unknown-name",
+      "passed": true,
+      "hosted": {
+        "id": "unknown-name",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      },
+      "canonical": {
+        "id": "unknown-name",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      }
+    },
+    {
+      "id": "duplicate",
+      "passed": true,
+      "hosted": {
+        "id": "duplicate",
+        "types": [
+          "POSSIBLE_DUPLICATE",
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "POSSIBLE_DUPLICATE": 1,
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "duplicate",
+        "types": [
+          "POSSIBLE_DUPLICATE",
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "POSSIBLE_DUPLICATE": 1,
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "only-a",
+      "passed": true,
+      "hosted": {
+        "id": "only-a",
+        "types": [
+          "MATCH",
+          "MEDICATION_ONLY_IN_SOURCE",
+          "MISSING_FROM_SOURCE"
+        ],
+        "summary": {
+          "MATCH": 1,
+          "MEDICATION_ONLY_IN_SOURCE": 1,
+          "MISSING_FROM_SOURCE": 1
+        }
+      },
+      "canonical": {
+        "id": "only-a",
+        "types": [
+          "MATCH",
+          "MEDICATION_ONLY_IN_SOURCE",
+          "MISSING_FROM_SOURCE"
+        ],
+        "summary": {
+          "MATCH": 1,
+          "MEDICATION_ONLY_IN_SOURCE": 1,
+          "MISSING_FROM_SOURCE": 1
+        }
+      }
+    },
+    {
+      "id": "only-b",
+      "passed": true,
+      "hosted": {
+        "id": "only-b",
+        "types": [
+          "MATCH",
+          "MEDICATION_ONLY_IN_SOURCE",
+          "MISSING_FROM_SOURCE"
+        ],
+        "summary": {
+          "MATCH": 1,
+          "MEDICATION_ONLY_IN_SOURCE": 1,
+          "MISSING_FROM_SOURCE": 1
+        }
+      },
+      "canonical": {
+        "id": "only-b",
+        "types": [
+          "MATCH",
+          "MEDICATION_ONLY_IN_SOURCE",
+          "MISSING_FROM_SOURCE"
+        ],
+        "summary": {
+          "MATCH": 1,
+          "MEDICATION_ONLY_IN_SOURCE": 1,
+          "MISSING_FROM_SOURCE": 1
+        }
+      }
+    },
+    {
+      "id": "prn",
+      "passed": true,
+      "hosted": {
+        "id": "prn",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "prn",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "no-date",
+      "passed": true,
+      "hosted": {
+        "id": "no-date",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "no-date",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "unconfirmed",
+      "passed": true,
+      "hosted": {
+        "id": "unconfirmed",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "rejected": true
+      },
+      "canonical": {
+        "id": "unconfirmed",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "rejected": true
+      }
+    },
+    {
+      "id": "low-confidence",
+      "passed": true,
+      "hosted": {
+        "id": "low-confidence",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "low-confidence",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "injection",
+      "passed": true,
+      "hosted": {
+        "id": "injection",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      },
+      "canonical": {
+        "id": "injection",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      }
+    },
+    {
+      "id": "different-interval",
+      "passed": true,
+      "hosted": {
+        "id": "different-interval",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "different-interval",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "micrograms",
+      "passed": true,
+      "hosted": {
+        "id": "micrograms",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "micrograms",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "unknown-frequency",
+      "passed": true,
+      "hosted": {
+        "id": "unknown-frequency",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "unknown-frequency",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "decimal",
+      "passed": true,
+      "hosted": {
+        "id": "decimal",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "decimal",
+        "types": [
+          "MATCH"
+        ],
+        "summary": {
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "multiple",
+      "passed": true,
+      "hosted": {
+        "id": "multiple",
+        "types": [
+          "FREQUENCY_MISMATCH",
+          "MATCH"
+        ],
+        "summary": {
+          "FREQUENCY_MISMATCH": 1,
+          "MATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "multiple",
+        "types": [
+          "FREQUENCY_MISMATCH",
+          "MATCH"
+        ],
+        "summary": {
+          "FREQUENCY_MISMATCH": 1,
+          "MATCH": 1
+        }
+      }
+    },
+    {
+      "id": "empty-source",
+      "passed": true,
+      "hosted": {
+        "id": "empty-source",
+        "types": [
+          "MEDICATION_ONLY_IN_SOURCE",
+          "MISSING_FROM_SOURCE"
+        ],
+        "summary": {
+          "MEDICATION_ONLY_IN_SOURCE": 1,
+          "MISSING_FROM_SOURCE": 1
+        }
+      },
+      "canonical": {
+        "id": "empty-source",
+        "types": [
+          "MEDICATION_ONLY_IN_SOURCE",
+          "MISSING_FROM_SOURCE"
+        ],
+        "summary": {
+          "MEDICATION_ONLY_IN_SOURCE": 1,
+          "MISSING_FROM_SOURCE": 1
+        }
+      }
+    },
+    {
+      "id": "same-unknown",
+      "passed": true,
+      "hosted": {
+        "id": "same-unknown",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      },
+      "canonical": {
+        "id": "same-unknown",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 2
+        }
+      }
+    },
+    {
+      "id": "many-strengths",
+      "passed": true,
+      "hosted": {
+        "id": "many-strengths",
+        "types": [
+          "POSSIBLE_DUPLICATE",
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "POSSIBLE_DUPLICATE": 1,
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "many-strengths",
+        "types": [
+          "POSSIBLE_DUPLICATE",
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "POSSIBLE_DUPLICATE": 1,
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "strong-unit-conflict",
+      "passed": true,
+      "hosted": {
+        "id": "strong-unit-conflict",
+        "types": [
+          "STRENGTH_MISMATCH"
+        ],
+        "summary": {
+          "STRENGTH_MISMATCH": 1
+        }
+      },
+      "canonical": {
+        "id": "strong-unit-conflict",
+        "types": [
+          "STRENGTH_MISMATCH"
+        ],
+        "summary": {
+          "STRENGTH_MISMATCH": 1
+        }
+      }
+    },
+    {
+      "id": "missing-evidence",
+      "passed": true,
+      "hosted": {
+        "id": "missing-evidence",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "missing-evidence",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "release-form",
+      "passed": true,
+      "hosted": {
+        "id": "release-form",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "release-form",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "route",
+      "passed": true,
+      "hosted": {
+        "id": "route",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "route",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "missing-route",
+      "passed": true,
+      "hosted": {
+        "id": "missing-route",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "missing-route",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    },
+    {
+      "id": "missing-form",
+      "passed": true,
+      "hosted": {
+        "id": "missing-form",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      },
+      "canonical": {
+        "id": "missing-form",
+        "types": [
+          "UNCERTAIN"
+        ],
+        "summary": {
+          "UNCERTAIN": 1
+        }
+      }
+    }
+  ]
+}

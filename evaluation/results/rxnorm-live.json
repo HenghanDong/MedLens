@@ -1,0 +1,116 @@
+{
+  "kind": "live network smoke check, not a normalization accuracy benchmark",
+  "results": [
+    {
+      "query": "metformin",
+      "observation_id": "234f1326-32e0-48dd-9afe-770324b684e6",
+      "canonical_name": "metformin",
+      "ingredient": "metformin",
+      "rxcui": "6809",
+      "strength": null,
+      "unit": null,
+      "dose_form": null,
+      "route": null,
+      "normalized_frequency": null,
+      "normalization_method": "rxnorm_exact",
+      "normalization_confidence": 1,
+      "ambiguity_status": "resolved",
+      "candidates": []
+    },
+    {
+      "query": "Glucophage",
+      "observation_id": "0da137be-0d7a-4b34-a2e4-ae72162f9891",
+      "canonical_name": "metformin",
+      "ingredient": "metformin",
+      "rxcui": "6809",
+      "strength": null,
+      "unit": null,
+      "dose_form": null,
+      "route": null,
+      "normalized_frequency": null,
+      "normalization_method": "rxnorm_exact",
+      "normalization_confidence": 1,
+      "ambiguity_status": "resolved",
+      "candidates": []
+    },
+    {
+      "query": "atorvastatin",
+      "observation_id": "b0e81c01-5066-48b9-aeaf-97d5167fc09e",
+      "canonical_name": "atorvastatin",
+      "ingredient": "atorvastatin",
+      "rxcui": "83367",
+      "strength": null,
+      "unit": null,
+      "dose_form": null,
+      "route": null,
+      "normalized_frequency": null,
+      "normalization_method": "rxnorm_exact",
+      "normalization_confidence": 1,
+      "ambiguity_status": "resolved",
+      "candidates": []
+    },
+    {
+      "query": "Metfornin",
+      "observation_id": "ed82225c-2ad8-419e-b6bf-6af24a56c066",
+      "canonical_name": null,
+      "ingredient": null,
+      "rxcui": null,
+      "strength": null,
+      "unit": null,
+      "dose_form": null,
+      "route": null,
+      "normalized_frequency": null,
+      "normalization_method": "rxnorm_approximate_candidates",
+      "normalization_confidence": 0,
+      "ambiguity_status": "needs_confirmation",
+      "candidates": [
+        {
+          "rxcui": "6809",
+          "rxaui": "10328664",
+          "score": "8.33066177368164",
+          "rank": "1",
+          "source": "GS"
+        },
+        {
+          "rxcui": "6809",
+          "rxaui": "12251601",
+          "score": "8.33066177368164",
+          "rank": "1",
+          "name": "metformin",
+          "source": "RXNORM"
+        },
+        {
+          "rxcui": "6809",
+          "rxaui": "2628685",
+          "score": "8.33066177368164",
+          "rank": "1",
+          "name": "METFORMIN",
+          "source": "VANDF"
+        },
+        {
+          "rxcui": "6809",
+          "rxaui": "3605328",
+          "score": "8.33066177368164",
+          "rank": "1",
+          "source": "NDDF"
+        },
+        {
+          "rxcui": "6809",
+          "rxaui": "5481094",
+          "score": "8.33066177368164",
+          "rank": "1",
+          "name": "metformin",
+          "source": "ATC"
+        },
+        {
+          "rxcui": "6809",
+          "rxaui": "8381393",
+          "score": "8.33066177368164",
+          "rank": "1",
+          "name": "Metformin",
+          "source": "DRUGBANK"
+        }
+      ]
+    }
+  ]
+}

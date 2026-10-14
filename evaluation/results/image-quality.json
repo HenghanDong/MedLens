@@ -1,0 +1,37 @@
+{
+  "scope": "3 generated fictional images: quality/abstention only, no live model inference",
+  "results": [
+    {
+      "image": "blurred-label.png",
+      "quality": {
+        "status": "RETAKE",
+        "issues": [
+          "The image appears blurred or lacks readable contrast."
+        ]
+      },
+      "observations": 0
+    },
+    {
+      "image": "clear-label.png",
+      "quality": {
+        "status": "NEEDS_REVIEW",
+        "issues": [
+          "Automated image checks cannot establish readability, crop completeness or perspective. Confirm every extracted field.",
+          "Image extraction requires server-side model credentials. Enter the visible label text for this local demo."
+        ]
+      },
+      "observations": 0
+    },
+    {
+      "image": "low-resolution-label.png",
+      "quality": {
+        "status": "RETAKE",
+        "issues": [
+          "Image resolution is too low for reliable label reading.",
+          "Strong brightness with little contrast may hide label text."
+        ]
+      },
+      "observations": 0
+    }
+  ]
+}

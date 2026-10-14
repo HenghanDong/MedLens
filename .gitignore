@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+.DS_Store
+sites/**/dist/
+sites/**/.git/
+*.tar.gz
+
+.runtime312/
+
+artifacts/
