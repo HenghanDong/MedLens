@@ -14,3 +14,6 @@ sites/**/.git/
 .runtime312/
 
 artifacts/
+
+.medlens-pitch-build/
+tmp/

@@ -1,34 +1,33 @@
 # Evaluation
 
-Verified 2026-10-14. All results concern a research prototype using synthetic data; they do not establish clinical accuracy or readiness.
+Updated 2026-10-16. These are synthetic software and fixture-replay checks, not clinical or image-recognition validation. A local API key exists but was not used; no paid inference ran. The user's offline instruction governs this phase.
 
 | Check | Observed result | Evidence |
 |---|---|---|
-| Python tests | 66 passed, including 20 independent safety tests | `backend/tests/`, `tests/test_safety_independent.py` |
-| Hosted JavaScript tests | 43 passed | `sites/medlens/worker/core.test.mjs` |
-| Reconciliation benchmark | 34/34 expected-label cases passed | `evaluation/results/reconciliation.json` |
-| Hosted/Python parity | 34/34 exact discrepancy label sets, counts, and rejection behavior | `evaluation/results/hosted-parity.json` |
-| Text extraction | 12/12 cases; all five evaluated raw fields exactly matched expectations | `evaluation/results/extraction-normalization.json` |
-| Demo normalization | 14/14 resolvable names correct; 4/4 unresolved names abstained | `evaluation/results/extraction-normalization.json` |
-| Live RxNorm | Four network checks succeeded: three identities resolved; one approximate query remained a candidate requiring confirmation | `evaluation/results/rxnorm-live.json` |
-| Public deployment | Health, demo comparison, text extraction, and invalid-input smoke checks passed | `evaluation/results/deployment-smoke.json` |
-| Browser QA | Desktop/mobile flow, confirmation, editing, filters, evidence, error recovery, and keyboard focus passed; no uncaught JavaScript errors | `docs/screenshots/qa-results.json` |
+| Python tests | 102 passed; includes 20 original independent safety tests and 22 new independent mock-safety tests | `evaluation/results/python-tests.txt`, `tests/` |
+| Hosted JavaScript tests | 47 passed | `evaluation/results/hosted-tests.txt` |
+| Reconciliation benchmark | 34/34 expected-label cases | `evaluation/results/reconciliation.json` |
+| Hosted/Python parity | 34/34 exact label sets, counts and input-rejection behavior | `evaluation/results/hosted-parity.json` |
+| Image pipeline contract | 24 fixtures: 15 supported replays, 9 abstentions; 24 quality expectations; 3/3 unknown-image abstentions; 12/12 comparison pairs | `evaluation/results/offline-vision-contract.json` |
+| Text extraction | 12 cases, all five raw fields exactly match; 58 expected populated fields recovered out of 60 possible slots | `evaluation/results/extraction-normalization.json` |
+| Demo terminology | 14/14 resolvable names correct; 4/4 unresolved names abstain | Same extraction/normalization artifact |
+| Historical live RxNorm smoke | Three known identities resolve; one misspelling remains a candidate | `evaluation/results/rxnorm-live.json` |
+| Current local browser QA | Seven check groups pass on each runtime; no uncaught browser errors | `docs/screenshots/mock-qa-results.json`, `hosted-mock-qa-results.json` |
 
-Across five discrepancy labels, the 34-case benchmark recorded TP=14, FP=0, FN=0, TN=156: precision, recall, and F1 were 1.0 on these fixtures. Expected-label coverage permits supplemental uncertainty; this is not exact report equality. The separate parity check compares exact label sets and counts across runtimes. Neither metric estimates performance on patient records.
+The 34-case benchmark has TP14, FP0, FN0 and TN156 across five discrepancy labels: precision, recall and F1 are 1.0 on that fixture set. Its expected-label criterion allows supplemental uncertainty and is not exact report equality. The separate parity check compares runtime label sets and counts exactly. Zero selected unsafe-phrase/missing-evidence detections are narrow sample checks, not proof of general safety.
 
-Text cases contained 58 expected populated fields out of 60 possible slots. All 58 were recovered; the two intentionally missing fields remained absent. The 96.7% population rate measures available information, not extraction accuracy or clinical completeness. Demo normalization covers a small curated vocabulary: 18 names, 14 resolvable and four deliberate abstentions. Four live RxNorm queries are connectivity and gating checks, not an accuracy benchmark.
+The text population rate of 58/60 (96.7%) reflects two deliberately missing fields, not extraction errors. Exact parsing on these 12 examples does not establish general document accuracy. The 18 demo names test a curated vocabulary, not the breadth of RxNorm.
 
-Image quality checks used synthetic photo fixtures. Vision response handling used mocks. No credential-backed image extraction, real-image accuracy study, clinician assessment, or direct multimodal-LLM baseline was run because no model API key was supplied. Selected unsafe-phrase and missing-evidence checks found zero cases, but do not prove comprehensive safety.
+## Image claims and gold separation
 
-The public hosted adapter supports pasted text and UTF-8 text files. It explicitly abstains on image/PDF reading and shows that limitation before upload. The local Python implementation includes PDF text extraction and an optional credential-backed vision path. Python screenshots are preserved separately under `docs/screenshots/python/`; public browser screenshots and QA results describe the deployed adapter.
+`datasets/vision/manifest.json` is the mock provider's explicit replay contract, checked by exact uploaded SHA-256. Its 15 supported images and nine abstentions measure deterministic replay, quality routing, unconfirmed observations, evidence, and downstream reconciliation. They **do not measure perception**. The hosted quality result is an explicitly disclosed known-fixture annotation replay; Python runs actual Pillow heuristics.
 
-Reproduce the deterministic checks from the repository root:
+The future vision gold contains 18 legible targets. Its scope intentionally differs from mock support: an image can be legible to a future model while the mock adapter abstains because it has no canned replay. Do not score mock support as vision accuracy or collapse those gold definitions. Annotation curation and synthetic origins are documented in `docs/DATA.md`.
 
-```
-.runtime312/bin/python -m pytest backend/tests tests -q
-.runtime312/bin/python -m evaluation.run
-node --test sites/medlens/worker/core.test.mjs
-MEDLENS_PYTHON=.runtime312/bin/python node scripts/verify-hosted-parity.mjs
-```
+No real-model image extraction, OCR accuracy benchmark, direct multimodal-LLM baseline, real patient record evaluation, or clinician outcome study was run. Credentials are not a missing prerequisite for the requested offline deliverable; inference was deliberately disabled.
 
-Runtime setup is documented in the repository README. Docker verification is recorded separately when available; it is not included in the pass counts above.
+## Browser and deployment scope
+
+Both current local runtimes passed actual fixture file downloads/uploads, evidence retention through edits, reconfirmation, result provenance, unknown-image abstention, mobile overflow checks, and prevention of uploads when health reports a nonmock provider. The updated offline-image release was deployed on2026-10-16. Fresh public API smoke and seven browser check groups passed; `deployment-smoke.json` and `hosted-mock-qa-results.json` identify the actual public URL. The older text-release results are not used as evidence for this update.
+
+Reproduce with the README commands: Python tests, `evaluation.run`, `evaluation.extraction`, `evaluation.vision`, Node tests and the parity runner. Docker daemon-based build verification remains unavailable and is outside these pass counts.

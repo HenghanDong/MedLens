@@ -4,6 +4,10 @@
     "status": "ok",
     "version": "0.1.0",
     "vision_configured": false,
+    "extractor_provider": "mock",
+    "paid_inference_enabled": false,
+    "mock_fixture_replay": true,
+    "arbitrary_image_reading": false,
     "storage": "stateless",
     "runtime": "hosted_worker",
     "capabilities": {

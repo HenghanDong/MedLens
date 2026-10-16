@@ -1,0 +1,20 @@
+{
+  "source_duration_seconds": 82.44,
+  "draw_calls": 2062,
+  "source_ended_at": 82.44,
+  "source_width": 1366,
+  "source_height": 900,
+  "output_width": 1920,
+  "output_height": 1080,
+  "mime_type": "video/mp4;codecs=avc1.420028",
+  "caption_style": "Visible caption band below uncropped actual footage; no audio.",
+  "encoder": "Installed official Google Chrome native MediaRecorder H.264",
+  "input_file": "artifacts/demo/medlens-offline-demo.webm",
+  "input_sha256": "b07e62856f3e1bebb575b49e15c3f611d0bec70b540c0f27a87ab62e3a99e620",
+  "output_file": "submission/MedLens-Demo.mp4",
+  "output_sha256": "5c0408bbf4bdb2bbd8fecfd5a1108f5fd27e0d3932c1ee955036eb5edc099d7d",
+  "output_bytes": 12074698,
+  "container_finalizer": "macOS built-in avconvert PresetPassthrough (no reencoding)",
+  "final_duration_seconds": 82.308,
+  "finalized_at": "2026-10-16T05:56:23.595743+00:00"
+}

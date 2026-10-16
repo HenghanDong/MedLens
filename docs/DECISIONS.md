@@ -1,25 +1,43 @@
 # Decisions
 
-## ADR 001 — Structured, deterministic comparison (2026-10-14)
-Decision: probabilistic extraction is separate from deterministic reconciliation. Alternative: direct LLM comparison. Reason: explicit, testable equivalence and provenance. Consequence: confirmation and abstention are first-class states.
+Updated 2026-10-16. Earlier decisions below are retained with their present scope; no historical lack-of-credentials statement is a current blocker.
 
-## ADR 002 — FastAPI and buildless frontend
-Decision: Python 3.12/FastAPI/Pydantic, vanilla JavaScript/CSS. Alternatives: React, database, agent orchestration frameworks. Reason: small deployable scope with minimal moving parts. Consequence: stateless requests; no durable clinical workflow.
+## ADR 001 — Deterministic comparison (2026-10-14)
 
-## ADR 003 — Conservative identity and timing
-Decision: exact/normalized RxNorm matching, separate ambiguous candidates; curated fixture identities clearly labeled offline demo. Approximate matches do not autoaccept. BID and q12h retain different semantics. Alternative: fuzzy matching with broad daily-count normalization. Reason: false assurance can conceal disagreement. Consequence: higher abstention, explicit user review. Thresholds are engineering gates, not empirically calibrated probabilities.
+Separate source interpretation from deterministic reconciliation. Raw observations, evidence and normalization remain distinct. A direct-LLM comparison was considered but not selected. Confirmation, evidence verification and abstention are explicit states; the system cannot choose a prescription.
 
-## ADR 004 — Optional image model, honest evaluation
-Decision: configurable vision extraction, no bundled key; offline text and structured synthetic cases always runnable. Alternative: fabricate OCR output for photos. Reason: unavailable credentials cannot justify invented evidence. Consequence: image extraction stays blocked until credentials exist and must be evaluated separately. Baseline results reported only if executed.
+## ADR 002 — Small stateless stack (2026-10-14)
 
-## ADR 005 — Stateless demo and deployment
-Decision: retain FastAPI canonical implementation and reproducible container; use available Sites hosting only if adapter parity can be demonstrated. Alternatives: paid cloud/provider signup. Reason: no payment or account attestation authorized. Consequence: disclose hosting runtime differences and feature gaps; private hosting preserved unless public audience is explicitly supported and configured.
+Python 3.12/FastAPI/Pydantic and a buildless HTML/CSS/JavaScript interface minimize dependencies. No patient database or durable clinical workflow is included. The hosted Worker remains an adapter verified against the canonical Python comparison core.
 
-## ADR 006 — Evidence regressions and independent review
-Decision: complete-token evidence matching, field-level confidence, instruction verification and concentration preservation are required before a supported finding. Alternatives: substring quotes and numerator-only strength. Reason: independent red team demonstrated unsupported matches. Consequence: corrections remain reviewable when original evidence does not substantiate the edited value. Observation confidence below .8 also prevents a supported finding; this engineering gate is not clinically calibrated.
+## ADR 003 — Conservative identity and timing (2026-10-14)
 
-## ADR 007 — Confirmed hosted scope
-Decision: publish a dependency-free Worker adapter that abstains from photo/PDF extraction and supports text, UTF-8 text files and RxNorm. Alternative: postpone all deployment until Python hosting credentials are available. Reason: a verified, transparent demo is available through existing hosting. Consequence: visible capability disclosure, separate runtime documentation and 34-case exact comparison parity. Python's optional vision path remains separate and unmeasured with live models.
+Exact/normalized RxNorm identities or a limited labeled demo vocabulary are accepted; approximate matches remain candidates. BID and q12h retain different semantics. Confidence thresholds are engineering gates, not calibrated clinical probabilities.
 
-## ADR 008 — Packaging and privacy defaults
-Decision: pin tested dependencies, disable automatic telemetry export, enforce streamed request limits, run the prepared container without root, and omit patient persistence. Alternative: implicit environment-dependent framework telemetry and content-length-only limits. Reason: simple reproducibility and explicit handling boundaries. Consequence: this still is not a completed clinical privacy/security assessment; Docker daemon absence prevents verifying the container itself. No redistribution license is chosen without owner decision.
+## ADR 004 — Provider isolation and offline default (updated 2026-10-16)
+
+The current user instruction explicitly excludes paid OpenAI inference. A local key exists but was not used. `MedicationExtractor` defaults to `EXTRACTOR_PROVIDER=mock`; a future OpenAI adapter requires both explicit provider selection and `MEDLENS_ALLOW_PAID_INFERENCE=true`. A key alone never enables calls, and the frontend rejects file uploads unless health verifies mock mode. No purchase/configuration request is needed for completion.
+
+The mock adapter accepts only exact approved synthetic-image SHA-256 values and labels annotation replay. Unknown images abstain. This replaces the earlier optional-model-centric demo plan without inventing OCR.
+
+## ADR 005 — Runtime transparency (updated 2026-10-16)
+
+Keep the canonical Python quality gate and PDF parser. The Worker embeds 24 approved fixtures and replays their known quality annotations; it does not claim a general image-quality algorithm, OCR or PDF support. The independent Site subtree retains its existing identity and requires no paid provider. Updated publication must be verified separately from the earlier public text release.
+
+## ADR 006 — Evidence regressions (2026-10-14 onward)
+
+Require complete-token field evidence, instruction support and field/observation confidence. Preserve concentration denominators and original evidence through edits. Independent tests demonstrated why substring-only checks and unsupported corrections could create false reassurance. Regression tests now require uncertainty.
+
+## ADR 007 — Incomplete coverage and mixed-input provenance (2026-10-16)
+
+Unreadable, unknown, cropped or empty image sources carry incomplete coverage and suppress medication-absence claims. A reviewed known fixture can represent its complete annotated record; this does not establish real-world source completeness or current intent. Supplied text overriding an image is labeled as supplied text, with the uploaded fixture ID retained only as context.
+
+## ADR 008 — Separate gold definitions (2026-10-16)
+
+Use the mock manifest/contract gold to test replay and downstream behavior. Preserve 18 future-legible image targets separately from the mock's 15 supported replays. Report 24 image contracts, unknown-image abstention and comparison pairs as software checks; no image-recognition or direct-LLM baseline score exists.
+
+## ADR 009 — Packaging and competition handoff (2026-10-16)
+
+Prepare working software, a demo video, a one-page PDF, code PDF and project ZIP for confirmed DSH Hacks V2 requirements. A six-slide deck and executive summary are optional supporting material. Preserve official schedule conflicts and authenticated-form ambiguities in `docs/COMPETITION.md`. No entry, eligibility declaration or legal attestation can be claimed before the legitimate account flow succeeds.
+
+Use pinned dependencies, bounded streamed bodies, no patient persistence and non-root container packaging. Docker build verification remains unavailable without a daemon. These choices are not completed production or clinical certification.

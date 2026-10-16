@@ -121,6 +121,8 @@ def test_vision_extraction_is_structured_and_preserves_missing_fields(monkeypatc
     from pathlib import Path
     from backend.extraction import vision_extract
     monkeypatch.setenv('OPENAI_API_KEY','test-placeholder-not-a-real-key')
+    monkeypatch.setenv('EXTRACTOR_PROVIDER','openai')
+    monkeypatch.setenv('MEDLENS_ALLOW_PAID_INFERENCE','true')
     row={'drug_name_raw':'Metformin','strength_raw':'500 mg','dose_form_raw':'tablet','route_raw':None,'instruction_raw':None,'frequency_raw':None,'confidence':.9}
     captured=[]
     def handler(request):

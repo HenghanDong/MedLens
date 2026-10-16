@@ -1,0 +1,100 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "health": {
+    "status": "ok",
+    "version": "0.1.0",
+    "extractor_provider": "mock",
+    "paid_inference_enabled": false,
+    "vision_configured": false,
+    "mock_fixture_replay": true,
+    "arbitrary_image_reading": false,
+    "storage": "stateless",
+    "demo_terminology": "curated synthetic-demo vocabulary; live RxNorm is optional"
+  },
+  "elapsed_seconds": 78,
+  "timeline": [
+    {
+      "seconds": 0,
+      "text": "MedLens: evidence for a safer medication conversation."
+    },
+    {
+      "seconds": 4,
+      "text": "Offline mock provider: no API key, no image-reading model. Synthetic fixtures are downloadable."
+    },
+    {
+      "seconds": 13,
+      "text": "The real fixture file is uploaded. Bundled annotations return with MOCK FIXTURE REPLAY provenance."
+    },
+    {
+      "seconds": 25,
+      "text": "Add the separate bottle source: its label says once daily. The source image stays available for inspection."
+    },
+    {
+      "seconds": 33,
+      "text": "A manual correction clears confirmation. The original image and quoted evidence stay unchanged."
+    },
+    {
+      "seconds": 40,
+      "text": "Confirm every observation against the source before comparison."
+    },
+    {
+      "seconds": 45,
+      "text": "Deterministic comparison shows the frequency difference without choosing which instruction is current."
+    },
+    {
+      "seconds": 53,
+      "text": "Open the evidence: both sources remain traceable, and the report visibly identifies mock fixture replay."
+    },
+    {
+      "seconds": 63,
+      "text": "An unregistered image produces zero observations. The offline provider abstains; no OCR or model success is claimed."
+    },
+    {
+      "seconds": 73,
+      "text": "Research prototype. Review unresolved medication differences with a pharmacist or clinician."
+    }
+  ],
+  "extractionEvidence": [
+    {
+      "metadata": {
+        "evidence_origin": "uploaded_document_or_image",
+        "source_coverage": "complete",
+        "provider": "mock",
+        "extractor_provider": "mock",
+        "extraction_kind": "fixture_replay",
+        "mock": true,
+        "input_sha256": "5fb6c0d551539d243de1ee61fb2ac11fa36774d3e6a8c5434da4f4f316a2af3c",
+        "fixture_id": "discharge-list"
+      },
+      "observations": 3
+    },
+    {
+      "metadata": {
+        "evidence_origin": "uploaded_document_or_image",
+        "source_coverage": "complete",
+        "provider": "mock",
+        "extractor_provider": "mock",
+        "extraction_kind": "fixture_replay",
+        "mock": true,
+        "input_sha256": "d49cd87a0df3833898ece0e39ed77558260acab65696d815408339a95947a0ff",
+        "fixture_id": "bottle-metformin-daily"
+      },
+      "observations": 1
+    },
+    {
+      "metadata": {
+        "evidence_origin": "uploaded_document_or_image",
+        "source_coverage": "incomplete",
+        "provider": "mock",
+        "extractor_provider": "mock",
+        "extraction_kind": "fixture_lookup",
+        "mock": true,
+        "input_sha256": "90e9526a8bf0ca8df60e59b96e2eb2b97a9854fa04900080d51dbaed4c997e83"
+      },
+      "observations": 0
+    }
+  ],
+  "video_duration_seconds": 82.44,
+  "caption_offset_seconds": 0,
+  "caption_alignment": "Action timeline checked against decoded review and evidence frames; recorder finalization extends final frame."
+}

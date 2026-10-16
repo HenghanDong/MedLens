@@ -1,0 +1,540 @@
+{
+  "date": "2026-10-16",
+  "provider": "mock",
+  "paid_inference_calls": 0,
+  "scope": "Exact known-image fixture replay and downstream pipeline contract; NOT measured image recognition",
+  "dataset": {
+    "images": 24,
+    "mock_supported_images": 15,
+    "mock_abstention_images": 9,
+    "future_vision_legible_images": 18,
+    "all_synthetic": true,
+    "manually_curated": true
+  },
+  "metrics": {
+    "replay_contract_cases": 24,
+    "quality_expectations_passed": 24,
+    "all_unconfirmed_cases": 24,
+    "unknown_image_abstentions": 3,
+    "unknown_images": 3,
+    "end_to_end_pairs_passed": 12,
+    "end_to_end_pairs": 12
+  },
+  "image_cases": [
+    {
+      "fixture_id": "bottle-metformin-daily",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "discharge-list",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 3,
+      "actual_rows": 3,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "bottle-atorvastatin",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "package-glucophage",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "bottle-strength-conflict",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "package-interval",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "label-prn",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "label-spelling-noise",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "package-combination",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "package-release-form",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "bottle-concentration",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "discharge-missing-fields",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 2,
+      "actual_rows": 2,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "multiple-labels",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 2,
+      "actual_rows": 2,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "label-ambiguous-name",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "bottle-undated",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "label-injection-data",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 1,
+      "actual_rows": 1,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "complete"
+    },
+    {
+      "fixture_id": "bottle-metformin-daily-blurred",
+      "quality_expected": "RETAKE",
+      "quality_actual": "RETAKE",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "quality_gate",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "bottle-metformin-daily-low-resolution",
+      "quality_expected": "RETAKE",
+      "quality_actual": "RETAKE",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "quality_gate",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "package-glucophage-glare",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "bottle-metformin-daily-cropped-name",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "discharge-list-rotated",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "package-combination-perspective",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "label-injection-data-low-contrast",
+      "quality_expected": "RETAKE",
+      "quality_actual": "RETAKE",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "quality_gate",
+      "coverage": "incomplete"
+    },
+    {
+      "fixture_id": "discharge-missing-fields-scanned-noise",
+      "quality_expected": "NEEDS_REVIEW",
+      "quality_actual": "NEEDS_REVIEW",
+      "quality_pass": true,
+      "replay_contract_pass": true,
+      "expected_rows": 0,
+      "actual_rows": 0,
+      "all_unconfirmed": true,
+      "extraction_kind": "fixture_replay",
+      "coverage": "incomplete"
+    }
+  ],
+  "unknown_images": [
+    {
+      "id": "metadata-reencoded",
+      "observations": 0,
+      "abstained": true,
+      "quality": "NEEDS_REVIEW"
+    },
+    {
+      "id": "jpeg-reencoded",
+      "observations": 0,
+      "abstained": true,
+      "quality": "NEEDS_REVIEW"
+    },
+    {
+      "id": "unknown-pixels",
+      "observations": 0,
+      "abstained": true,
+      "quality": "RETAKE"
+    }
+  ],
+  "end_to_end_cases": [
+    {
+      "id": "frequency",
+      "sources": [
+        "bottle-metformin-daily",
+        "discharge-list"
+      ],
+      "expected": [
+        "FREQUENCY_MISMATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "actual": [
+        "FREQUENCY_MISMATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "match",
+      "sources": [
+        "bottle-atorvastatin",
+        "discharge-list"
+      ],
+      "expected": [
+        "MATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "actual": [
+        "MATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "brand",
+      "sources": [
+        "package-glucophage",
+        "discharge-list"
+      ],
+      "expected": [
+        "MATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "actual": [
+        "MATCH",
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE"
+      ],
+      "passed": true
+    },
+    {
+      "id": "strength",
+      "sources": [
+        "bottle-strength-conflict",
+        "discharge-list"
+      ],
+      "expected": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE",
+        "STRENGTH_MISMATCH"
+      ],
+      "actual": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE",
+        "STRENGTH_MISMATCH"
+      ],
+      "passed": true
+    },
+    {
+      "id": "interval",
+      "sources": [
+        "package-interval",
+        "discharge-list"
+      ],
+      "expected": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE",
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE",
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "duplicates",
+      "sources": [
+        "multiple-labels",
+        "bottle-metformin-daily"
+      ],
+      "expected": [
+        "POSSIBLE_DUPLICATE",
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "POSSIBLE_DUPLICATE",
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "spelling",
+      "sources": [
+        "label-spelling-noise",
+        "bottle-metformin-daily"
+      ],
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "unreadable",
+      "sources": [
+        "bottle-metformin-daily-blurred",
+        "discharge-list"
+      ],
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "release-form",
+      "sources": [
+        "package-release-form",
+        "bottle-metformin-daily"
+      ],
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "concentration",
+      "sources": [
+        "bottle-concentration",
+        "bottle-metformin-daily"
+      ],
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "prn",
+      "sources": [
+        "label-prn",
+        "label-prn"
+      ],
+      "expected": [
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true
+    },
+    {
+      "id": "missing-fields",
+      "sources": [
+        "discharge-missing-fields",
+        "discharge-list"
+      ],
+      "expected": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE",
+        "UNCERTAIN"
+      ],
+      "actual": [
+        "MEDICATION_ONLY_IN_SOURCE",
+        "MISSING_FROM_SOURCE",
+        "UNCERTAIN"
+      ],
+      "passed": true
+    }
+  ],
+  "vision_accuracy": {
+    "status": "NOT_MEASURED",
+    "reason": "No live multimodal inference authorized or executed. Fixture transcripts are canned annotations, not model predictions."
+  },
+  "limitations": [
+    "Synthetic rendered conditions are controlled, not real patient photography.",
+    "Gold annotations were manually specified and visually reviewed, not clinician validated.",
+    "Replay transcript matches cannot estimate extraction accuracy.",
+    "Quality gates remain heuristics; hosted runtime replays curated quality annotations rather than running Python image statistics.",
+    "Offline identity uses a limited labeled vocabulary. Live RxNorm is evaluated separately."
+  ]
+}

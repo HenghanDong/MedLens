@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+MedLens: evidence for a safer medication conversation.
+
+00:00:04.000 --> 00:00:13.000
+Offline mock provider: no API key, no image-reading model. Synthetic fixtures are downloadable.
+
+00:00:13.000 --> 00:00:25.000
+The real fixture file is uploaded. Bundled annotations return with MOCK FIXTURE REPLAY provenance.
+
+00:00:25.000 --> 00:00:33.000
+Add the separate bottle source: its label says once daily. The source image stays available for inspection.
+
+00:00:33.000 --> 00:00:40.000
+A manual correction clears confirmation. The original image and quoted evidence stay unchanged.
+
+00:00:40.000 --> 00:00:45.000
+Confirm every observation against the source before comparison.
+
+00:00:45.000 --> 00:00:53.000
+Deterministic comparison shows the frequency difference without choosing which instruction is current.
+
+00:00:53.000 --> 00:01:03.000
+Open the evidence: both sources remain traceable, and the report visibly identifies mock fixture replay.
+
+00:01:03.000 --> 00:01:13.000
+An unregistered image produces zero observations. The offline provider abstains; no OCR or model success is claimed.
+
+00:01:13.000 --> 00:01:22.440
+Research prototype. Review unresolved medication differences with a pharmacist or clinician.

@@ -1,0 +1,15 @@
+{
+  "base": "https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site",
+  "runtime": "python",
+  "provider": "mock",
+  "checks": [
+    "Health and UI disclose default mock, no paid inference, no arbitrary image reading.",
+    "Every listed synthetic fixture has a downloadable image.",
+    "Gallery uploads actual discharge and bottle files; APIs identify their fixture replay provenance.",
+    "Review preserves source image/text through edits and requires reconfirmation; report keeps mock replay provenance and evidence images.",
+    "Unknown uploaded image abstains with zero observations and an explicit no-extraction message.",
+    "A simulated nonmock capability report blocks file submission before any extraction request.",
+    "Mobile has no page overflow; no uncaught browser errors."
+  ],
+  "errors": []
+}

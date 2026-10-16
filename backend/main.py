@@ -4,11 +4,13 @@ from uuid import uuid4
 import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from .models import SourceDocument, ReconcileRequest
 from .extraction import extract, text_observations, MAX_BYTES
 from .reconciliation import reconcile
+from .extractors import extractor_capabilities, MANIFEST
+import json
 
 load_dotenv(Path(__file__).resolve().parent.parent/'.env', override=False)
 
@@ -35,7 +37,32 @@ async def security(request:Request,call_next):
 
 @app.get('/api/health')
 async def health():
-    return {'status':'ok','version':'0.1.0','vision_configured':bool(os.getenv('OPENAI_API_KEY')),'storage':'stateless','demo_terminology':'curated synthetic-demo vocabulary; live RxNorm is optional'}
+    return {'status':'ok','version':'0.1.0',**extractor_capabilities(),'storage':'stateless','demo_terminology':'curated synthetic-demo vocabulary; live RxNorm is optional'}
+
+def fixture_entries():
+    try:
+        entries=json.loads(MANIFEST.read_text()).get('fixtures',[])
+    except (FileNotFoundError,json.JSONDecodeError):
+        entries=[]
+    return entries
+
+@app.get('/api/fixtures')
+async def fixtures():
+    rows=[]
+    for f in fixture_entries():
+        fid=f['fixture_id']
+        rows.append({'fixture_id':fid,'label':f.get('label',fid),'source_type':f.get('source_type','bottle'),'file_url':f'/api/fixtures/{fid}/image','filename':Path(f.get('image_path',fid+'.png')).name,'description':f.get('description','Synthetic fixture: offline annotation replay, not image reading.'),'quality_expected':f.get('quality_expected'),'mock_readable':f.get('mock_readable',False)})
+    return {'provider':'mock','extraction_kind':'fixture_replay','fixtures':rows}
+
+@app.get('/api/fixtures/{fixture_id}/image')
+async def fixture_image(fixture_id:str):
+    matches=[f for f in fixture_entries() if f.get('fixture_id')==fixture_id]
+    if len(matches)!=1:raise HTTPException(404,'Unknown synthetic fixture.')
+    candidate=Path(matches[0].get('image_path',''))
+    base=MANIFEST.parent.resolve()
+    path=(candidate if candidate.is_absolute() else base/candidate).resolve()
+    if not path.is_relative_to(base) or not path.is_file():raise HTTPException(404,'Synthetic fixture image unavailable.')
+    return FileResponse(path,media_type='image/png',headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'})
 
 @app.get('/api/demo')
 async def demo():

@@ -1,0 +1,32 @@
+{
+  "duration_seconds": 82.308,
+  "width": 1920,
+  "height": 1080,
+  "error": null,
+  "file": "submission/MedLens-Demo.mp4",
+  "sha256": "5c0408bbf4bdb2bbd8fecfd5a1108f5fd27e0d3932c1ee955036eb5edc099d7d",
+  "validated_at": "2026-10-16T05:56:26.715Z",
+  "visualChecks": [
+    {
+      "seconds": 20,
+      "unique_sample_colors": 230,
+      "nonbackground_fraction": 0.058074534161490686,
+      "frame_sha256": "a64366191c751dfa184ad48374ad0a6e274ccf0c566d262b0390622184272d22"
+    },
+    {
+      "seconds": 54,
+      "unique_sample_colors": 218,
+      "nonbackground_fraction": 0.05434782608695652,
+      "frame_sha256": "2ae42f2be1d768d7296778037aac015c2ecf8285069c27d8bb2eac304a27eca7"
+    },
+    {
+      "seconds": 70,
+      "unique_sample_colors": 189,
+      "nonbackground_fraction": 0.0670807453416149,
+      "frame_sha256": "74889e4ecbea598ceb939124b0ab07963031bf9f5d477aa53e0b04ba4d637aed"
+    }
+  ],
+  "format": "MP4 container / H.264 avc1",
+  "file_bytes": 12074698,
+  "validation": "Decoded in installed Chrome; frames20s,54s,70s extracted with no external caption track."
+}

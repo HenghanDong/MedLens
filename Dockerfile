@@ -4,6 +4,7 @@ COPY requirements-lock.txt ./
 RUN pip install --no-cache-dir -r requirements-lock.txt
 COPY backend ./backend
 COPY frontend ./frontend
+COPY datasets ./datasets
 RUN useradd --create-home --uid 10001 medlens
 USER medlens
 ENV PYTHONUNBUFFERED=1

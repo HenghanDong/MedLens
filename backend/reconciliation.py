@@ -43,6 +43,7 @@ async def reconcile(request: ReconcileRequest, service=None):
             add('UNCERTAIN',o.drug_name_raw,[o],'Medication identity is unresolved. Candidate names are suggestions for review, not confirmed identities.')
         else: groups[n.ingredient].append(o)
     unresolved_sources={o.source_id for o in request.observations if lookup[o.observation_id].ambiguity_status!='resolved'}
+    unresolved_sources.update(s.source_id for s in request.sources if s.metadata.get('source_coverage')=='incomplete')
     for ingredient,observations in groups.items():
         by_source=defaultdict(list)
         for o in observations: by_source[o.source_id].append(o)
@@ -51,7 +52,7 @@ async def reconcile(request: ReconcileRequest, service=None):
         absent=set(sources)-set(by_source)
         for source_id in sorted(absent):
             if source_id in unresolved_sources:
-                add('UNCERTAIN',ingredient,observations,'An unresolved identity in the other source prevents confirming whether this medication is absent.',source_id)
+                add('UNCERTAIN',ingredient,observations,'Unresolved identity or incomplete source coverage prevents confirming whether this medication is absent.',source_id)
             else:
                 add('MEDICATION_ONLY_IN_SOURCE',ingredient,observations,'This ingredient is recorded in the displayed source(s) but has no identified record in the other source. Absence does not establish discontinuation.',source_id)
                 add('MISSING_FROM_SOURCE',ingredient,observations,'No identified entry for this ingredient was found in the other supplied source. Source completeness and current intent need confirmation.',source_id)

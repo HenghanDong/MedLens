@@ -1,19 +1,23 @@
 # Project status
 
-Updated 2026-10-14.
+Updated 2026-10-16.
 
-The public demo is deployed at [MedLens](https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site). Deployment smoke checks and public desktop/mobile browser QA passed. The canonical Python service and independently buildable hosted JavaScript adapter are implemented. Both preserve source evidence, require explicit observation confirmation, compare deterministically, and retain unresolved identities for review.
+The offline-image release is implemented and verified locally on Python and the hosted adapter. It includes a 24-image synthetic gallery, actual byte uploads, exact-hash mock replay, evidence/crop provenance, editable observations, confirmation, deterministic comparison, uncertainty and reports. Unknown images abstain. Incomplete sources cannot establish medication absence.
 
-The hosted demo supports pasted text, UTF-8 text files, the fictional demo, and optional live RxNorm. Image/PDF reading is unavailable there and is disclosed before uploading. The local Python service supports PDF text and optional vision extraction when credentials are configured. No model key is included.
+`EXTRACTOR_PROVIDER=mock` is the default. A present local key was not read for this work or used for inference. Paid model use additionally requires explicit provider selection and `MEDLENS_ALLOW_PAID_INFERENCE=true`; it remains disabled. The frontend blocks file uploads if health does not verify a mock provider.
 
-Verification: 66 Python tests passed, including 20 independent safety tests; 43 Node tests passed; all 34 synthetic reconciliation fixtures passed and matched exactly across runtimes. Twelve text extraction cases and 18 demo terminology cases behaved as specified. Four live RxNorm checks passed. See `docs/EVALUATION.md` and the actual artifacts in `evaluation/results/` for definitions and limitations.
+102 Python tests, 47 Node tests, 34 exact parity cases, 24 image contracts and 12 image-comparison pairs pass. Both current local browser suites pass seven check groups. See `docs/EVALUATION.md` for artifact links and limits. Mock replay is not OCR, vision accuracy or clinical validation.
 
-No competition platform was specified, so no competition submission was made. No GitHub credentials were supplied, so no remote repository or pull request was created. The Docker CLI is present, but its daemon was unavailable, so the container build remains unverified. These are not prerequisites for the working public demo.
+The [public offline-image demo](https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site) was updated successfully on2026-10-16. Public API smoke and all seven browser check groups passed, including real fixture downloads/uploads and unknown-image abstention. Docker packaging is prepared but daemon-based build verification remains unavailable.
 
-## Top five remaining risks
+DSH Hacks V2 is confirmed. Deadline: November 14, 2026, 23:45 PST / November 15, 15:45 Asia/Shanghai. Official requirements, older date conflicts and form-access limits are in `docs/COMPETITION.md`. Submission materials are prepared under `submission/`; the refreshed code PDF and final ZIP are tracked in `docs/SUBMISSION.md`.
 
-1. **Clinical generalization:** Hand-specified synthetic cases and a small vocabulary do not represent real medication lists, handwriting, mixed products, or clinician workflows. Independent real-world evaluation is still needed.
-2. **Document extraction:** Public image/PDF extraction is unavailable. The local vision path has mock coverage but no credential-backed real-image benchmark or direct-LLM comparison.
-3. **Identity and instruction coverage:** Approximate names, combination products, concentrations, modified release forms, and complex instructions may remain unresolved. Live RxNorm depends on network availability and can be slow across many distinct names.
-4. **Current intent and source completeness:** Agreement does not establish a correct regimen; apparent absence does not establish discontinuation. Confirmation cannot replace pharmacist or clinician review.
-5. **Operational readiness:** The prototype has not undergone clinical, security, privacy, accessibility, load, or production operations validation. Use fictional data in the public demo; do not treat stateless handling as a complete privacy assurance.
+No entry has been submitted. The legitimate Devpost UI is blocked at login/join. The remaining human action is to sign in/join and review eligibility and any terms/declarations personally. No key purchase or inference setup is required; no attestations were accepted for the user.
+
+## Five remaining risks
+
+1. Synthetic development fixtures do not establish clinical generalization, user benefit, or reliability on patient records.
+2. Mock image replay has no general reading ability; future model/OCR performance and baselines remain unmeasured.
+3. Terminology and instruction coverage are limited; confidence gates are engineering thresholds, and optional RxNorm introduces network latency/outages.
+4. Incomplete, stale or corrected evidence cannot establish current intended treatment; confirmation does not replace professional review.
+5. Production security, privacy, load and comprehensive accessibility have not been validated; public-demo data must remain fictional.
