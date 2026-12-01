@@ -181,3 +181,13 @@ def test_request_body_limit_applies_before_parsing():
     response = TestClient(api.app).post('/api/reconcile', content=b'x'*(MAX_BYTES+65537),
                                       headers={'content-type':'application/json'})
     assert response.status_code == 413
+
+
+def test_api_docs_work_with_local_assets_under_strict_csp():
+    client=TestClient(api.app)
+    page=client.get('/docs')
+    assert page.status_code==200
+    assert 'src="/api-reference.js"' in page.text
+    assert 'cdn.jsdelivr.net' not in page.text
+    assert client.get('/api-reference.js').status_code==200
+    assert client.get('/openapi.json').json()['info']['version']=='0.2.0'

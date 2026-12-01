@@ -31,7 +31,7 @@ python3.12 -m venv .venv
 EXTRACTOR_PROVIDER=mock MEDLENS_ALLOW_PAID_INFERENCE=false .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. Interactive API documentation is at `/docs`. On Windows use `.venv\Scripts\python.exe` in place of `.venv/bin/python` and set environment variables through your shell.
+Open <http://127.0.0.1:8000>. Offline API reference is at `/docs`. On Windows use `.venv\Scripts\python.exe` in place of `.venv/bin/python` and set environment variables through your shell.
 
 You do not need an `.env` file for default operation. If you use one, start from `.env.example`; `.env` is ignored by git. A key alone never enables paid inference. Do not put credentials in frontend files or upload real patient information to a demonstration service.
 

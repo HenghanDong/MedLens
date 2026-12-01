@@ -18,7 +18,7 @@ from fastapi.exceptions import RequestValidationError
 
 load_dotenv(Path(__file__).resolve().parent.parent/'.env', override=False)
 
-app=FastAPI(telemetry={'auto_configure':False},title='MedLens',version='0.2.0',description='Local-first evidence-grounded medication-source comparison. Research prototype; no treatment decisions.')
+app=FastAPI(docs_url=None,redoc_url=None,telemetry={'auto_configure':False},title='MedLens',version='0.2.0',description='Local-first evidence-grounded medication-source comparison. Research prototype; no treatment decisions.')
 _capacity=threading.BoundedSemaphore(2)
 _rate_lock=threading.Lock()
 _rate={}
@@ -131,4 +131,8 @@ async def extract_api(source_id:str=Form(default=''),source_type:str=Form(defaul
 async def reconcile_api(request:ReconcileRequest):return await reconcile(request)
 
 FRONTEND=Path(__file__).resolve().parent.parent/'frontend'
+@app.get('/docs',include_in_schema=False)
+async def api_reference():
+    return FileResponse(FRONTEND/'api-reference.html',media_type='text/html')
+
 if FRONTEND.exists():app.mount('/',StaticFiles(directory=FRONTEND,html=True),name='frontend')

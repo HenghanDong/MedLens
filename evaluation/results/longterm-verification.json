@@ -2,7 +2,7 @@
   "verified_at": "2026-12-01T11:14:34.100642+00:00",
   "release": "0.2.0",
   "canonical_python_tests": {
-    "passed": 163,
+    "passed": 164,
     "failed": 0,
     "skipped": 0,
     "upstream_deprecation_warnings": 2,
@@ -64,7 +64,8 @@
     "docker": "not verified: daemon build not performed",
     "fresh_network_dependency_install": "blocked by PyPI connection timeout",
     "github_actions": "configured, no remote run",
-    "github_remote": "not configured; not pushed"
+    "github_remote": "not configured; not pushed",
+    "api_reference": "Self-hosted assets tested under strict CSP; no remote CDN dependency"
   },
   "source_sha256": {
     "backend/models.py": "b511a854fd87ceb3627b99711b4feef0249cd08e5593d6fa294add3c3f35ec72",
@@ -74,10 +75,12 @@
     "backend/extractors.py": "2a4f4305ee659c1c5f3dc564855d960feed8e253a7857970a9a3e83da4fd5a64",
     "backend/ocr.py": "5e3ef3057fe87756503014a97ac22e9e22318573a0fdcedb3e483be6cd910bd3",
     "backend/provenance.py": "c3b4ed5b9b420e683ab567f3ea35dc2383863b6e5350e3cbeff89e161cfd79c2",
-    "backend/main.py": "f1294f3a9a51dad18246ac174ada9c2e66b0400c9a5a40b2ef023a0181853413",
+    "backend/main.py": "f3017c86df6249ce7eeb9fee914b7c9cf29433ab3770bcc4a8f7d346faebd14e",
     "frontend/app.js": "d4d63309e6911e3cdcf2eadd333621aa920af07d1fd0195856f62aca8401bc39",
     "frontend/index.html": "ba83f4208f3ecd6898f590f7d60f9965fc22e4ab7a183c661351c763f54127e2",
-    "frontend/styles.css": "baecf94f6c42074764f72ce21dd89f2b68606688d58c8096f5f2883a416a23df"
+    "frontend/styles.css": "baecf94f6c42074764f72ce21dd89f2b68606688d58c8096f5f2883a416a23df",
+    "frontend/api-reference.html": "5d38a5646c004af420593e29c804c466e4e46882b00fda3311f971580a66773e",
+    "frontend/api-reference.js": "b32183ef2b08a95f3e18006a3678637d2831f1ef33e5087b24399f19b231102b"
   },
-  "report_pdf_sha256": "2b41429b30f49079c8376e912d4be2ce230e27e82395dd41a35b925aeabf93d0"
+  "report_pdf_sha256": "8ab24791cf9edff3a9dd8dbcad2364a9578a2b1e81da941a62969b4c821ef5bd"
 }
