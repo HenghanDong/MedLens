@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-16",
+  "date": "2026-12-01",
   "provider": "mock",
   "paid_inference_calls": 0,
   "scope": "Exact known-image fixture replay and downstream pipeline contract; NOT measured image recognition",
@@ -528,7 +528,7 @@
   ],
   "vision_accuracy": {
     "status": "NOT_MEASURED",
-    "reason": "No live multimodal inference authorized or executed. Fixture transcripts are canned annotations, not model predictions."
+    "reason": "This module measures mock fixture replay only. Actual local OCR is evaluated separately; fixture transcripts are canned annotations, not model predictions."
   },
   "limitations": [
     "Synthetic rendered conditions are controlled, not real patient photography.",

@@ -1,3 +1,5 @@
+> Historical competition snapshot. Current long-term implementation and exact limits: [2026-12-01 report](LONGTERM_REPORT.zh-CN.md).
+
 # MedLens delivery plan
 
 Scope: synthetic-first medication-source reconciliation, never treatment selection. Owner: project lead. Research, backend, frontend proceed independently with explicit file ownership. Independent testing and safety roles run after builders finish, and findings become regression cases.

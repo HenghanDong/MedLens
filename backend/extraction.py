@@ -1,28 +1,44 @@
 import io
 import re
+import asyncio
+import json
+import subprocess
+import sys
+from pathlib import Path
 from uuid import uuid4
 from PIL import Image, ImageFilter, ImageStat, UnidentifiedImageError
-from pypdf import PdfReader
 from .models import SourceDocument, MedicationObservation, Evidence
 from .extractors import get_extractor, OpenAIMedicationExtractor
+from .regimen import instruction_fragments
+from .provenance import seal_source
 
 MAX_BYTES=8*1024*1024
 MAX_PIXELS=20_000_000
 Image.MAX_IMAGE_PIXELS=MAX_PIXELS
-FIELDS=['drug_name_raw','strength_raw','dose_form_raw','route_raw','instruction_raw','frequency_raw']
+FIELDS=['drug_name_raw','strength_raw','dose_form_raw','route_raw','instruction_raw','frequency_raw','dose_raw','duration_raw','regimen_raw']
 
 FREQ_PATTERN=r'\b(?:once daily|twice daily|three times daily|four times daily|once a day|twice a day|every 12 hours|every 8 hours|every 6 hours|as needed|at bedtime|daily|nightly|weekly|BID|TID|QID|QD|q12h|q8h|q6h|PRN)\b'
 
+def read_pdf(data):
+    try:
+        child=subprocess.run([sys.executable,'-m','backend.pdf_worker'],input=data,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=10,cwd=Path(__file__).resolve().parent.parent,check=False)
+        payload=json.loads(child.stdout[:200000])
+    except (subprocess.TimeoutExpired,ValueError,OSError):
+        raise ValueError('PDF parsing exceeded safe limits. Enter visible text or upload a clear page image.') from None
+    if child.returncode or 'error' in payload:raise ValueError('The PDF could not be safely read within the document limits.')
+    return payload['pages']
+
 def text_observations(source):
-    rows=[]
+    rows=[]; nonempty=0; parsed=0
     for line in source.text.splitlines():
         line=line.strip()
         if not line:continue
+        nonempty+=1
         # Explicit structured input: name | strength | frequency | form | route.
         parts=[p.strip() for p in line.split('|')]
         if len(parts)>=2:
-            if len(parts)>5: continue
-            values=dict(zip(['drug_name_raw','strength_raw','frequency_raw','dose_form_raw','route_raw'],parts))
+            if len(parts)>9: continue
+            values=dict(zip(['drug_name_raw','strength_raw','frequency_raw','dose_form_raw','route_raw','dose_raw','duration_raw','regimen_raw','instruction_raw'],parts))
         else:
             # Conservative line parser, never a general-purpose document interpreter.
             m=re.match(r'^([A-Za-z][A-Za-z -]{1,80}?)\s+(\d+(?:\.\d+)?\s*(?:mcg|mg|g))\b(.*)$',line,re.I)
@@ -40,39 +56,49 @@ def text_observations(source):
             if freq and re.search(r'\b(?:prn|as needed|except|for \d|with|before|after|then|when)\b',tail,re.I):
                 frequency_text=tail.strip()
             values={'drug_name_raw':name.strip(),'strength_raw':amount,'frequency_raw':frequency_text,'dose_form_raw':form[0] if form else None,'route_raw':route[0] if route else None,'instruction_raw':tail.strip() or None}
+            values.update(instruction_fragments(tail))
         values={k:v if v and v!='?' else None for k,v in values.items()}
         if not values.get('drug_name_raw'): continue
+        parsed+=1
         ev=[Evidence(source_id=source.source_id,field=k,original_text=line,confidence=1) for k,v in values.items() if v]
         rows.append(MedicationObservation(source_id=source.source_id,evidence=ev,**values))
+    source.metadata['source_coverage']='complete' if parsed and parsed==nonempty else 'incomplete'
+    source.metadata['unparsed_line_count']=nonempty-parsed
     return rows
 
-async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=None):
+async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=None,provider_name:str|None=None):
     issues=[];rows=[];mode='manual';quality='PASS'
     if data:
         source.metadata['evidence_origin']='uploaded_document_or_image'
         source.metadata['source_coverage']='incomplete'
         if len(data)>MAX_BYTES: raise ValueError('Upload exceeds the 8 MB limit.')
+        suffix=Path(filename or '').suffix.lower()
+        if suffix and suffix not in {'.txt','.pdf','.png','.jpg','.jpeg','.webp'}:
+            raise ValueError('Only PNG, JPEG, WEBP, PDF and UTF-8 text files are supported.')
         if filename and filename.lower().endswith('.txt'):
             try: source.text=data.decode('utf-8-sig')
             except UnicodeDecodeError: raise ValueError('Text files must use UTF-8 encoding.')
+            if any(ord(c)<32 and c not in '\n\r\t' for c in source.text):raise ValueError('Text files must contain readable text, not binary data.')
             if len(source.text)>20000: raise ValueError('Document text exceeds the supported limit.')
             mode='text_file'
             source.metadata['evidence_origin']='uploaded_text'
         elif data.startswith(b'%PDF'):
-            reader=PdfReader(io.BytesIO(data))
-            if reader.is_encrypted: raise ValueError('Encrypted documents cannot be read.')
-            if len(reader.pages)>10: raise ValueError('Use a document of at most 10 pages.')
-            source.text='\n'.join((p.extract_text() or '') for p in reader.pages)
+            pages=await asyncio.to_thread(read_pdf,data)
+            source.text='\n'.join(pages)
+            source.metadata['pdf_pages']=pages
             if len(source.text)>20000: raise ValueError('Document text exceeds the supported limit.')
             mode='pdf_text'
             if not source.text.strip(): quality='NEEDS_REVIEW';issues.append('This scanned PDF has no readable text layer. Upload a clear page photo or enter the visible text.')
         else:
-            provider=get_extractor()
+            provider=get_extractor(provider_name) if provider_name is not None else get_extractor()
             source.metadata.update({'provider':getattr(provider,'provider_name','unknown'),'extractor_provider':getattr(provider,'provider_name','unknown'),'extraction_kind':'quality_gate','mock':getattr(provider,'provider_name','unknown')=='mock'})
             mode=getattr(provider,'provider_name','unknown')+'_quality_gate'
             try:
-                im=Image.open(io.BytesIO(data)); im.load()
+                im=Image.open(io.BytesIO(data))
+                if im.format not in {'PNG','JPEG','WEBP'}:raise ValueError('Only PNG, JPEG and WEBP image contents are supported.')
                 if im.width*im.height>MAX_PIXELS:raise ValueError('Image exceeds the 20 megapixel limit.')
+                source.metadata.update({'image_width':im.width,'image_height':im.height,'bbox_format':'pixels_xywh'})
+                im.load()
                 gray=im.convert('L');preview=gray.copy();preview.thumbnail((512,512))
                 contrast=ImageStat.Stat(preview).stddev[0]
                 edge_image=preview.filter(ImageFilter.FIND_EDGES).crop((2,2,preview.width-2,preview.height-2))
@@ -98,9 +124,21 @@ async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=N
             source.metadata.update({'provider':'deterministic_text','extractor_provider':'deterministic_text','extraction_kind':'supplied_text','mock':False,'evidence_origin':'supplied_text'})
             mode='manual_text_with_upload'
         rows=text_observations(source)
-        source.metadata['source_coverage']='complete' if rows else 'incomplete'
+        if mode=='pdf_text':
+            source.metadata['source_coverage']='incomplete'
+            issues.append('PDF text layers may omit visible content. Absence cannot be established from PDF extraction alone.')
+            for row in rows:
+                for evidence in row.evidence:
+                    pages=source.metadata.get('pdf_pages',[])
+                    matches=[i+1 for i,page in enumerate(pages) if evidence.original_text in page]
+                    if len(matches)==1:evidence.page=matches[0]
+        if source.metadata.get('unparsed_line_count'):
+            issues.append('Some nonempty lines were not parsed. Coverage is incomplete; no absence claims can be made from this source.')
         if not rows:quality='NEEDS_REVIEW';issues.append('No supported medication rows found. Use name | strength | frequency | form | route, one medication per line.')
     if len(rows)>150:raise ValueError('Use at most 150 medication rows.')
+    if source.metadata.get('extraction_kind') in {'fixture_replay','local_ocr','ocr','model_inference'} or source.metadata.get('ocr_lines'):
+        source.metadata['extraction_observations']=[o.model_dump() for o in rows]
+        seal_source(source)
     return {'source':source.model_dump(mode='json'),'observations':[o.model_dump() for o in rows],'quality':{'status':quality,'issues':issues},'status':'NEEDS_CONFIRMATION' if rows else quality,'notes':['Extraction mode: '+mode+'.','Fields are extracted from supplied evidence; missing fields remain unknown. Confirm the observations before comparing.']}
 
 async def vision_extract(source,data,fmt):

@@ -1,44 +1,62 @@
-# Architecture
+# MedLens architecture
+
+Updated for the long-term project on 2026-12-01. Python is the single canonical runtime for new features. Archived Worker behavior is deliberately separate.
 
 ```mermaid
 flowchart LR
- A[Source text or synthetic image] --> B[Provenance and quality checks]
- B --> C[MedicationExtractor interface]
- C --> D[Offline exact-hash fixture replay]
- C -. explicit future opt-in .-> E[Model adapter]
- D --> F[Raw fields and evidence]
- E --> F
- F --> G[Human review and confirmation]
- G --> H[Conservative identity and normalization]
- H --> I[Deterministic comparison]
- I --> J[Evidence verification and constrained findings]
+    A[Source text / image / PDF] --> B[Bounded ingestion and quality checks]
+    B --> C[MedicationExtractor interface]
+    C --> D[Exact synthetic fixture replay]
+    C --> E[Optional local OCR]
+    C -. explicit opt-in .-> F[Future external model]
+    D --> G[Structured observations and source evidence]
+    E --> G
+    F --> G
+    G --> H[Human review and corrections]
+    H --> I[Offline vocabulary or optional RxNorm]
+    I --> J[Deterministic comparison]
+    J --> K[Evidence verification and conservative result UI]
 ```
 
-The default image provider is `EXTRACTOR_PROVIDER=mock`. `backend/extractors.py` defines the `MedicationExtractor` protocol, offline adapter, and future OpenAI adapter. A key alone never enables inference. The model adapter additionally requires `EXTRACTOR_PROVIDER=openai` and `MEDLENS_ALLOW_PAID_INFERENCE=true`; neither is enabled for this phase. No paid inference was run.
+## Provider boundaries
 
-The mock adapter hashes actual uploaded bytes and accepts only a unique exact match in `datasets/vision/manifest.json`. It replays canned, field-evidenced annotations and explicitly marks `provider=mock`, `extraction_kind=fixture_replay`, `fixture_id`, and `source_coverage`. It cannot read arbitrary images, and filenames cannot select a transcript. Unknown/unreadable images return no observations. Python applies real Pillow quality heuristics first; fixture membership never bypasses a retake decision.
+`MedicationExtractor` isolates image perception from downstream rules. Default `EXTRACTOR_PROVIDER=mock` selects exact-byte lookup of project-authored fictional images. Filenames and visual resemblance cannot select a canned transcript. A mock result always identifies itself as fixture replay, never OCR accuracy.
 
-Text parsing is independent of image providers. UTF-8 files and Python text-layer PDF extraction produce literal evidence. When supplied text overrides an uploaded image, provenance switches to `supplied_text`; the old fixture ID is retained only as upload context. It cannot label a pasted transcript as image replay.
+Set `EXTRACTOR_PROVIDER=local_ocr` to use a separately installed Tesseract executable found on PATH, with English (`eng`) language data. No external model inference is necessary for this path. The OCR helper accepts pixels through standard input, strips metadata in memory, and returns bounded TSV with normalized line bounding boxes. OCR scores are uncalibrated heuristics and source coverage remains incomplete. Its measured results are recorded separately from mock replay evaluation. A missing executable must be visible as an unavailable capability, not silently converted into a confident result.
 
-## Comparison and trust boundaries
+The future external model adapter requires explicit provider selection and the paid-inference permission flag; a present credential alone never enables it. Provider output is untrusted perception. A model-generated field copied into an evidence quote is not independent evidence of what pixels say. Source transcription, location, model prediction and human correction must remain distinguishable.
 
-Strict Pydantic records retain raw name, strength, frequency, form, route, instructions, original quotes, image references/crops, source dates, and capture timestamps. Uploaded content is data, never executable instructions. Edits preserve original evidence and reset confirmation. Confirmation is required but does not establish clinical correctness.
+## Evidence and domain records
 
-Identity normalization uses a limited labeled demo vocabulary or optional RxNorm exact/normalized search; approximate candidates remain unresolved. Conservative decimal units and timing rules avoid unsupported equivalence. Evidence verification requires complete tokens, relevant field quotes, instruction support, and observation/evidence confidence gates. Unsupported claims become `UNCERTAIN`. Sources marked with incomplete coverage suppress absence claims even when they yielded zero rows. Current intent is never inferred.
+Sources retain source IDs, type, capture time, source date when known, and provenance metadata. Observations preserve raw name, strength, form, route, frequency, instructions, dose and duration information where supported. Source text and image evidence remain inspectable. Corrections must preserve prior values/evidence and reset confirmation.
 
-## Runtime differences
+Raw product strength is distinct from dose quantity: `500 mg per tablet` is not the same field as `take two tablets`. Concentration is distinct from its numerator. Complex schedules must not be flattened into a single confident daily count. Missing data or unreadable source regions cannot establish absence of a medication.
 
-| Capability | Canonical Python | Hosted Worker |
-|---|---|---|
-| Text / UTF-8 files | Deterministic parser | Equivalent parser |
-| Known image fixtures | Real quality gate then exact-hash replay | Exact-hash replay and disclosed fixture quality annotation |
-| Unknown images | Quality/review state; zero invented rows | Review state; zero invented rows |
-| Text-layer PDF | Supported | Manual transcription required |
-| Model provider | Future double opt-in adapter | No model credentials or paid provider |
-| Reconciliation | Canonical implementation | 34-case exact parity verified |
+Human confirmation allows comparison; it does not establish clinical correctness. The verification layer requires literal text anchors and medication-name co-occurrence for text evidence. Image evidence additionally needs the current process’s signed source/observation ledger and OCR line location or explicit synthetic fixture provenance. The optional model adapter remains review-only, even with OCR anchors, because cross-medication association is not established. These integrity checks do not establish OCR or clinical correctness.
 
-The Worker embeds approved fixture bytes and annotations in its independent Site subtree. The root sync script verifies all image SHA-256 values; the local Site bundler emits one dependency-free ES module. The established Site identity is preserved.
+## Terminology and deterministic comparison
 
-Requests are stateless; there is no patient database. Uploaded bytes are processed in memory, with bounded bodies and row counts. This is an implementation boundary, not a completed privacy, security, regulatory, or clinical assurance. Docker packaging is prepared; daemon-based build verification remains unavailable.
+The small offline vocabulary is explicitly labeled and does not pretend to cover all products. Optional live RxNorm exact/normalized lookups can establish supported name/ingredient candidates. Approximate results remain unresolved candidates; no highest-score shortcut automatically accepts a drug.
 
-Implementation evidence: `backend/extraction.py`, `backend/extractors.py`, `backend/reconciliation.py`, `sites/medlens/worker/`; verification evidence: `evaluation/results/hosted-parity.json`, `evaluation/results/offline-vision-contract.json`, and both local browser mock QA artifacts.
+Reconciliation is ordinary deterministic code. It considers identity, strength, units/basis, form, route, frequency, dose and duration where supported. Time intervals remain distinct from daily-count phrases. Matched fields mean source agreement in those checked fields, not endorsement of a regimen. Current treatment intent is never inferred from a date or source type alone.
+
+## Ingestion and privacy
+
+The canonical API processes bounded inputs with parser/resource limits and does not maintain a patient database. The UI keeps the current session's records for review; see [PRIVACY.md](PRIVACY.md). Uploads and evidence are data, never executable instructions. No source text belongs in routine logs or error responses.
+
+PDF and OCR processing need timeouts and bounded resource use in addition to file-size checks. Public deployments also need abuse protection and a deployment-specific privacy policy. The development server should bind to localhost. These implementation boundaries are not clinical, legal or regulatory certification.
+
+## Frozen hosted runtime
+
+The Worker under `sites/medlens/` is the October 2026 offline demonstration. It retains its own original frontend, fixture bytes and deterministic implementation for reproducibility. It does not gain local OCR, current dose-model semantics, PDF support or new evidence workflow simply because the canonical service changes.
+
+- `scripts/build-hosted.mjs` deliberately refuses to copy the current frontend into this older runtime.
+- `sites/medlens/scripts/build.sh` can still build the frozen artifact from its existing subtree.
+- The 34-case Python/Worker parity check covers the legacy input contract only. It is not a claim that the two implementations support all current features.
+- New product deployments should serve the canonical Python backend and matching frontend together.
+
+## Reproducibility
+
+Python 3.12, locked Python dependencies, optional separately installed Tesseract, and source-level tests form the local development path. CI runs paid-API-free tests, synthetic evaluation release gates, local OCR integration checks, and legacy artifact checks. A workflow file is not evidence of a completed remote CI run; results must be tied to an actual execution and revision.
+
+Clinical evaluation, real-world camera diversity and specialist workflow review remain separate from these software checks.

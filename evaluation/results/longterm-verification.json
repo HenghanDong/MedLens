@@ -1,0 +1,83 @@
+{
+  "verified_at": "2026-12-01T11:14:34.100642+00:00",
+  "release": "0.2.0",
+  "canonical_python_tests": {
+    "passed": 163,
+    "failed": 0,
+    "skipped": 0,
+    "upstream_deprecation_warnings": 2,
+    "log": "evaluation/results/python-tests.txt"
+  },
+  "legacy_node_tests": {
+    "passed": 47
+  },
+  "legacy_contract_parity": {
+    "passed": 34,
+    "total": 34
+  },
+  "synthetic_core_cases": {
+    "passed": 34,
+    "total": 34
+  },
+  "independent_safety_cases": {
+    "passed": 16,
+    "total": 16,
+    "false_assured_matches": 0,
+    "risk_cases": 12
+  },
+  "local_ocr": {
+    "engine": "tesseract 5.5.5",
+    "images": 24,
+    "legible_images": 18,
+    "exact_legible_images": 16,
+    "artifact": "evaluation/results/local-ocr-development.json"
+  },
+  "external_images": {
+    "images": 3,
+    "transcript_targets_found": 2,
+    "structured_targets_found": 0,
+    "targets": 4,
+    "artifact": "evaluation/results/real-images-smoke.json"
+  },
+  "browser_checks": {
+    "method": "Actual CUA browser UI, local Python server; no API response injection",
+    "completed": [
+      "actual image upload using local_ocr on synthetic pixels",
+      "strength field image-region highlight",
+      "manual confirmation gate",
+      "frequency mismatch report from OCR plus manually supplied source",
+      "JSON export and clear session",
+      "390px layout no horizontal overflow",
+      "separate product strength and administration dose, one versus two tablets",
+      "offline terminology default and live-query disclosure visible"
+    ],
+    "captures": [
+      "artifacts/local-ocr-review.jpg",
+      "artifacts/local-ocr-results.jpg",
+      "artifacts/local-mobile.jpg",
+      "artifacts/local-dose-results.jpg"
+    ]
+  },
+  "build": {
+    "legacy_worker": "passed",
+    "frontend_js_syntax": "passed",
+    "docker": "not verified: daemon build not performed",
+    "fresh_network_dependency_install": "blocked by PyPI connection timeout",
+    "github_actions": "configured, no remote run",
+    "github_remote": "not configured; not pushed"
+  },
+  "source_sha256": {
+    "backend/models.py": "b511a854fd87ceb3627b99711b4feef0249cd08e5593d6fa294add3c3f35ec72",
+    "backend/regimen.py": "8019b3548fc507216bb294c6805031e8ad47202ea84fe75279df24f5c1e80a59",
+    "backend/reconciliation.py": "bb547227aeb2d7cb39ef83c0012309f4cadcf3e79eea85550d1e83a620ba819e",
+    "backend/extraction.py": "956b8d5cea1ddcdd0eebd8bad4880ead203a0ddf612603ad5f4ea419462089c6",
+    "backend/extractors.py": "2a4f4305ee659c1c5f3dc564855d960feed8e253a7857970a9a3e83da4fd5a64",
+    "backend/ocr.py": "5e3ef3057fe87756503014a97ac22e9e22318573a0fdcedb3e483be6cd910bd3",
+    "backend/provenance.py": "c3b4ed5b9b420e683ab567f3ea35dc2383863b6e5350e3cbeff89e161cfd79c2",
+    "backend/main.py": "f1294f3a9a51dad18246ac174ada9c2e66b0400c9a5a40b2ef023a0181853413",
+    "frontend/app.js": "d4d63309e6911e3cdcf2eadd333621aa920af07d1fd0195856f62aca8401bc39",
+    "frontend/index.html": "ba83f4208f3ecd6898f590f7d60f9965fc22e4ab7a183c661351c763f54127e2",
+    "frontend/styles.css": "baecf94f6c42074764f72ce21dd89f2b68606688d58c8096f5f2883a416a23df"
+  },
+  "report_pdf_sha256": "2b41429b30f49079c8376e912d4be2ce230e27e82395dd41a35b925aeabf93d0"
+}

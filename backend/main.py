@@ -11,13 +11,49 @@ from .extraction import extract, text_observations, MAX_BYTES
 from .reconciliation import reconcile
 from .extractors import extractor_capabilities, MANIFEST
 import json
+import time
+import threading
+from urllib.parse import urlsplit
+from fastapi.exceptions import RequestValidationError
 
 load_dotenv(Path(__file__).resolve().parent.parent/'.env', override=False)
 
-app=FastAPI(telemetry={'auto_configure':False},title='MedLens',version='0.1.0',description='Evidence-grounded medication-source comparison. Synthetic demo; no treatment decisions.')
+app=FastAPI(telemetry={'auto_configure':False},title='MedLens',version='0.2.0',description='Local-first evidence-grounded medication-source comparison. Research prototype; no treatment decisions.')
+_capacity=threading.BoundedSemaphore(2)
+_rate_lock=threading.Lock()
+_rate={}
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request,exc):
+    return JSONResponse(status_code=422,content={'detail':[{'loc':list(e['loc']),'msg':e['msg'],'type':e['type']} for e in exc.errors()]})
 
 @app.middleware('http')
 async def security(request:Request,call_next):
+    heavy=request.url.path in {'/api/extract','/api/reconcile'} and request.method=='POST'
+    origin=request.headers.get('origin')
+    if request.method in {'POST','PUT','PATCH'} and origin:
+        try:
+            same_origin=urlsplit(origin).netloc==request.headers.get('host') and urlsplit(origin).scheme==request.url.scheme
+        except ValueError:
+            same_origin=False
+        if not same_origin:return JSONResponse(status_code=403,content={'detail':'Cross-origin uploads are disabled.'})
+    if heavy:
+        now=time.monotonic();client=request.client.host if request.client else 'unknown'
+        with _rate_lock:
+            for key in list(_rate):
+                if now-_rate[key][0]>60:_rate.pop(key,None)
+            start,count=_rate.get(client,(now,0))
+            if count>=120 or (client not in _rate and len(_rate)>=1000):
+                return JSONResponse(status_code=429,content={'detail':'Request limit reached. Retry in a minute.'},headers={'Retry-After':'60'})
+            _rate[client]=(start,count+1)
+        if not _capacity.acquire(blocking=False):
+            return JSONResponse(status_code=429,content={'detail':'Two document requests are already running. Retry shortly.'},headers={'Retry-After':'5'})
+    try:
+        return await protected_response(request,call_next)
+    finally:
+        if heavy:_capacity.release()
+
+async def protected_response(request,call_next):
     length=request.headers.get('content-length')
     if length and (not length.isdigit() or int(length)>MAX_BYTES+65536):
         return JSONResponse(status_code=413,content={'detail':'Request exceeds the upload limit.'})
@@ -33,11 +69,14 @@ async def security(request:Request,call_next):
     response.headers['Cache-Control']='no-store'
     response.headers['X-Content-Type-Options']='nosniff'
     response.headers['Referrer-Policy']='no-referrer'
+    response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    response.headers['Permissions-Policy']='camera=(), microphone=(), geolocation=()'
+    response.headers['X-Frame-Options']='DENY'
     return response
 
 @app.get('/api/health')
 async def health():
-    return {'status':'ok','version':'0.1.0',**extractor_capabilities(),'storage':'stateless','demo_terminology':'curated synthetic-demo vocabulary; live RxNorm is optional'}
+    return {'status':'ok','version':'0.2.0',**extractor_capabilities(),'storage':'stateless','runtime':'python','comparison_features':['dose','duration','complex_regimen','signed_image_evidence'],'privacy':{'external_inference':'explicit_server_opt_in_only','browser_storage':'memory_only','source_receipts':'ephemeral_restart_requires_reextraction'},'demo_terminology':'curated synthetic-demo vocabulary; live RxNorm is optional'}
 
 def fixture_entries():
     try:
@@ -70,7 +109,8 @@ async def demo():
     return {'title':'Fictional discharge-to-home comparison','synthetic':True,'sources':[s.model_dump(mode='json') for s in sources],'observations':[o.model_dump() for s in sources for o in text_observations(s)],'terminology_mode':'demo'}
 
 @app.post('/api/extract')
-async def extract_api(source_id:str=Form(default=''),source_type:str=Form(default='manual'),label:str=Form(default='Medication source'),text:str=Form(default=''),file:UploadFile|None=File(default=None)):
+async def extract_api(source_id:str=Form(default=''),source_type:str=Form(default='manual'),label:str=Form(default='Medication source'),text:str=Form(default=''),file:UploadFile|None=File(default=None),extractor_provider:str|None=Form(default=None)):
+    if extractor_provider is not None and extractor_provider not in {'mock','local_ocr'}:raise HTTPException(422,'Browser requests may select only mock or local_ocr; external inference cannot be enabled by a form.')
     if source_type not in ['discharge','bottle','manual','document']:raise HTTPException(422,'Unsupported source type.')
     if len(source_id)>100 or len(label)>250:raise HTTPException(422,'Source ID or label is too long.')
     if len(text)>20000:raise HTTPException(413,'Text exceeds the 20,000 character limit.')
@@ -82,7 +122,7 @@ async def extract_api(source_id:str=Form(default=''),source_type:str=Form(defaul
         if len(data)>MAX_BYTES:raise HTTPException(413,'Upload exceeds the 8 MB limit.')
         if not data:raise HTTPException(422,'The uploaded file is empty.')
     if not text.strip() and not data:raise HTTPException(422,'Supply source text or a file.')
-    try:return await extract(source,data,file.filename if file else None)
+    try:return await extract(source,data,file.filename if file else None,provider_name=extractor_provider)
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
     except httpx.HTTPError as exc:raise HTTPException(503,'The extraction service is unavailable. Enter the visible source text or retry later.') from exc
     except Exception as exc:raise HTTPException(422,'The document could not be safely read. Upload a clear photo or enter source text.') from exc

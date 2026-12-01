@@ -1,96 +1,101 @@
 # MedLens
 
-**See where medication sources disagree.**
+**Compare medication sources. Keep the evidence visible.**
 
-MedLens preserves medication-source evidence, asks people to review extracted fields, and compares those records deterministically. It shows disagreements and uncertainty without choosing a prescription or recommending treatment changes. **Research prototype; not clinically validated. Use fictional data.**
+MedLens turns source text and supported label images into medication observations, asks a person to review them, and compares the reviewed records using deterministic rules. It reports agreements, differences and uncertainty. It does not choose a prescription, recommend treatment changes, or establish what someone is actually taking.
 
-[Public demo](https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site) · [Current delivery status](docs/STATUS.md) · [Competition requirements](docs/COMPETITION.md)
+**Research prototype. Not clinically validated. Use fictional data when trying the public or development demos.**
 
-The updated offline-image release is publicly deployed and passed current API/browser verification. It includes a gallery of24 synthetic image fixtures. Known exact image bytes replay clearly labeled annotations; arbitrary images receive no invented medication details. This is mock fixture replay, not OCR or image-model recognition.
+![Evidence review with a fictional medication label](docs/screenshots/08-offline-fixture-review.png)
 
-![Offline evidence review](docs/screenshots/08-offline-fixture-review.png)
+[中文升级与功能报告](docs/LONGTERM_REPORT.zh-CN.md) · [当前评估说明](docs/EVALUATION.md)
 
-## Run offline
+## What works
 
-Requires Python 3.12+:
+- Paste a medication list or upload a UTF-8 text file or supported PDF text layer.
+- Run without a model account or API key. Default `mock` mode replays annotations only for the 24 known synthetic images, with explicit labels; it does not read arbitrary photos.
+- Use the optional local OCR adapter to read English text in new supported images. The separately installed OCR engine runs locally. Its output is fallible and every extracted field requires review.
+- Preserve raw source information, extraction provenance, human confirmation and corrections; inspect the evidence when comparing records.
+- Compare supported medication identities, strength, frequency, form, route, dose and duration conservatively. Complex or incomplete instructions remain review items.
+- Use a small labeled offline terminology vocabulary, or explicitly choose live RxNorm lookup. Approximate matches remain candidates for confirmation.
+
+Current code runs through the **canonical Python service**. The hosted Worker under `sites/medlens/` is a frozen historical demo with fewer capabilities; it is not the current product backend.
+
+## Quick start: no paid API
+
+Use Python 3.12. From a clone of this repository:
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-lock.txt
-cp .env.example .env
-EXTRACTOR_PROVIDER=mock MEDLENS_ALLOW_PAID_INFERENCE=false ./scripts/run-local.sh
+EXTRACTOR_PROVIDER=mock MEDLENS_ALLOW_PAID_INFERENCE=false .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open `http://127.0.0.1:8000`. The launcher prefers an existing ignored `.runtime312` environment; set `MEDLENS_PYTHON=.venv/bin/python` to choose your environment. API documentation is at `/docs`. `PORT` changes the port.
+Open <http://127.0.0.1:8000>. Interactive API documentation is at `/docs`. On Windows use `.venv\Scripts\python.exe` in place of `.venv/bin/python` and set environment variables through your shell.
 
-**No model key or paid inference is needed.** A locally present API key has not been used for this phase and never enables inference by itself. The provider defaults to `EXTRACTOR_PROVIDER=mock`. The future OpenAI adapter requires both `EXTRACTOR_PROVIDER=openai` and `MEDLENS_ALLOW_PAID_INFERENCE=true`, plus server-side credentials. Keep both settings at their offline defaults for this deliverable. Credentials remain outside source control and browser assets.
+You do not need an `.env` file for default operation. If you use one, start from `.env.example`; `.env` is ignored by git. A key alone never enables paid inference. Do not put credentials in frontend files or upload real patient information to a demonstration service.
 
-Try a gallery discharge list and bottle image. The application uploads actual fixture bytes, identifies an exact SHA-256 match, and labels every replay. Review the original image, confirm observations, compare, and expand the evidence. Uploading an unknown image returns no extracted observations. An unreadable or incomplete source cannot establish that a medication is absent.
-
-Text extraction works independently of the image provider. Paste one row per medication:
+For a reproducible mock workflow, select a fictional discharge-list fixture and bottle fixture, review every observation, confirm the supported fields, and compare. For text input, one row per medication is supported:
 
 ```text
 Metformin | 500 mg | twice daily | tablet | oral
 Atorvastatin | 20 mg | daily | tablet | oral
 ```
 
-UTF-8 text files are supported. The Python service also reads text-layer PDFs; scanned PDFs need manual transcription. Missing or `?` fields remain unknown. Editing an observation preserves its original evidence and resets confirmation; unsupported edits remain uncertain.
+## Local image recognition
 
-## Architecture and runtime scope
-
-Source evidence → quality checks → provider interface → structured observations → human confirmation → terminology → deterministic comparison → evidence verification.
-
-`MedicationExtractor` separates offline fixture replay from a future explicitly enabled model adapter. Python runs actual Pillow quality heuristics before image extraction. The hosted Worker replays known fixture quality annotations and discloses that difference; it performs no general image-quality analysis or PDF parsing. Both runtimes retain raw fields, evidence, dates, provenance, confirmation, and incomplete-source coverage. Approximate RxNorm candidates stay unresolved. BID and q12h are not assumed equivalent.
-
-The frontend is buildless HTML/CSS/JavaScript. FastAPI/Pydantic is canonical; the dependency-free hosted adapter is checked against it. No patient database, clinical integration, or treatment engine is included.
-
-## Verified engineering results
-
-| Check | Result |
-|---|---|
-| Python tests | 102 passed, including 20 original and 22 new independently authored safety tests |
-| Hosted JavaScript tests | 47 passed |
-| Reconciliation | 34/34 synthetic expected-label cases; TP14, FP0, FN0, TN156 across five discrepancy labels |
-| Cross-runtime parity | 34/34 exact type sets, counts, and input rejection |
-| Offline image contract | 24 fixtures: 15 replay, 9 abstain; 24 quality expectations; 3 unknown-image abstentions; 12/12 comparison pairs |
-| Text and terminology | 12 text cases exact; 58/60 fields populated as expected; 14 resolved demo names and 4 abstentions |
-| Browser QA | Seven check groups passed on both local Python and hosted runtimes |
-
-These are small synthetic engineering/replay checks, **not image recognition accuracy, clinical performance, or held-out generalization**. Future vision annotations identify 18 legible images, intentionally distinct from the mock provider's 15 supported replays. No paid model or direct-LLM baseline ran. [Evaluation details](docs/EVALUATION.md) link actual artifacts and denominators.
-
-## Reproduce checks and hosting
+Install Tesseract and its English language data through your operating system package manager. The engine is an optional system dependency, not a paid service and not bundled with MedLens. For example, use `brew install tesseract` on macOS, or `sudo apt-get install tesseract-ocr tesseract-ocr-eng` on Ubuntu. Verify availability with `tesseract --version` and `tesseract --list-langs` (the latter must include `eng`). Then run:
 
 ```sh
-.venv/bin/python -m pytest backend/tests tests -q
+EXTRACTOR_PROVIDER=local_ocr MEDLENS_ALLOW_PAID_INFERENCE=false .venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Keep the default mock path available for fast, repeatable tests. Local OCR currently uses English only. Input is sent to the local executable through standard input; OCR does not require intermediate image files. See [architecture](docs/ARCHITECTURE.md) and evaluation outputs for the measured scope and limitations.
+
+OCR mistakes can affect names, decimal points, units and instructions. The application must preserve the extracted text and source location and require human review; a recognized name is not proof that a whole medication instruction was read correctly. Scanned PDFs require manual transcription or a clear page image. Complex documents have narrower support than clean single-page label images. The initial three-photo public smoke test extracted 0/4 target name/strength fields into structured records; real-world packaging parsing remains limited. See the Chinese report and evaluation outputs for exact results.
+
+## Development and checks
+
+```sh
+EXTRACTOR_PROVIDER=mock MEDLENS_ALLOW_PAID_INFERENCE=false .venv/bin/python -m pytest backend/tests tests -q
 .venv/bin/python -m evaluation.run
 .venv/bin/python -m evaluation.extraction
 .venv/bin/python -m evaluation.vision
-node --test sites/medlens/worker/core.test.mjs
-MEDLENS_PYTHON=.venv/bin/python node scripts/verify-hosted-parity.mjs
-node scripts/build-hosted.mjs
-bash sites/medlens/scripts/build.sh
-node sites/medlens/scripts/validate-artifact.mjs
+.venv/bin/python scripts/check-evaluation-results.py
+.venv/bin/python scripts/check-public-release.py
 ```
 
-Browser checks use `scripts/browser-mock-qa.cjs`, with `MEDLENS_URL`, `MEDLENS_RUNTIME`, `PLAYWRIGHT_MODULE` and `CHROME_PATH` as needed. Fixture download/replay and comparison run offline; optional live RxNorm is a separate network dependency. The existing four-query RxNorm smoke artifact is historical connectivity evidence, not an offline requirement.
+Ordinary automated tests do not require paid APIs. Optional local-OCR integration tests use the installed executable; the CI OCR job installs it explicitly. Fixture replay metrics and actual OCR metrics are different reports and must not be combined into a recognition-accuracy claim.
 
-The Site subtree builds independently from its tracked embedded assets. [Hosted notes](sites/medlens/README.md) describe its scope. Publish only after syncing the final frontend and datasets, using the existing Site identity.
+GitHub Actions runs the canonical tests and synthetic release gates, a separate local OCR job, and the frozen Worker checks. These workflows are prepared locally; a successful GitHub-hosted run can only be claimed after the repository is pushed and that run completes.
 
-A non-root Python Dockerfile is prepared. Its image build has not been verified because the Docker daemon was unavailable. Keep the runtime offline explicitly:
+The earlier synthetic evaluation has 34 reconciliation cases and 24 exact-image replay contracts. Those development cases are not held-out clinical data. See [evaluation methodology](docs/EVALUATION.md) and `evaluation/results/` for actual denominators, failure records and newer results.
 
-```sh
-docker build -t medlens .
-docker run --rm -p 8000:8000 -e EXTRACTOR_PROVIDER=mock -e MEDLENS_ALLOW_PAID_INFERENCE=false medlens
-```
+## Architecture
 
-## Competition handoff
+Source → bounded parsing / image quality checks → extractor adapter → structured observations and evidence → human review → terminology normalization → deterministic reconciliation → evidence verification → result UI.
 
-DSH Hacks V2 closes **November 14, 2026, 23:45 PST / November 15, 15:45 Asia/Shanghai**. The official requirement inventory and conflicting older dates are preserved in [COMPETITION.md](docs/COMPETITION.md).
+The core retains uncertainty rather than guessing. In particular, daily counts and interval schedules are not automatically equivalent; matching ingredients do not establish matching form, route, dose or release characteristics. The system never chooses which source is clinically correct. [Safety policy](docs/SAFETY.md).
 
-`submission/` contains a one-page PDF, six-slide deck, executive summary, code appendix PDF, and an approximately 82-second actual application demo MP4 with captions. The finalized project ZIP includes all source, fixtures, evaluation evidence, video and submission assets; see [SUBMISSION.md](docs/SUBMISSION.md). A deck is optional according to the public requirements inspected; GitHub versus code-PDF wording still needs the authenticated form.
+Requests are processed without a patient database. That alone is not a privacy or security certification. See [privacy and deployment boundaries](docs/PRIVACY.md) before adapting this research tool to sensitive inputs.
 
-**No entry has been submitted.** The legitimate Devpost UI requires account login/join. The human action is to sign in, join the event, and personally review eligibility and any terms/declarations. No key purchase or model setup is required. No eligibility or legal attestation has been made on the user's behalf.
+## Repository map
 
-[Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md) · [Data](docs/DATA.md) · [Safety](docs/SAFETY.md) · [Red team](docs/RED_TEAM.md) · [Demo](docs/DEMO.md) · [Completion](docs/COMPLETION.md)
+| Directory | Purpose |
+|---|---|
+| `backend/` | Canonical API, ingestion, terminology, evidence and comparison rules |
+| `frontend/` | Current local web interface |
+| `tests/`, `backend/tests/` | Regression and independent safety tests |
+| `datasets/` | Project-authored fictional fixtures and annotations |
+| `evaluation/` | Reproducible evaluation harnesses and scoped results |
+| `docs/` | Architecture, safety, privacy, research and decisions |
+| `sites/medlens/` | Archived October 2026 Worker demo and its frozen contract |
+| `submission/` | Archived competition assets; not the current roadmap |
 
-This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.
+The [historical public demo](https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site) illustrates the older mock workflow. It has not acquired new local capabilities merely because this repository changed. Frontend synchronization into that older runtime is deliberately disabled. Build the frozen archive, if needed, with `bash sites/medlens/scripts/build.sh`; `node scripts/build-hosted.mjs` exits with an explanation instead of overwriting its API/UI contract.
+
+## Contribute and reuse
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [DATA_LICENSE.md](DATA_LICENSE.md). Project-authored code and fictional fixtures use [Apache-2.0](LICENSE). Third-party packages, trademarks and optional terminology services retain their own licenses and terms.
+
+NLM attribution: This product uses publicly available data from the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services; NLM is not responsible for the product and does not endorse or recommend this or any other product.

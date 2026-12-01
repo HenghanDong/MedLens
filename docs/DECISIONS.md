@@ -41,3 +41,20 @@ Use the mock manifest/contract gold to test replay and downstream behavior. Pres
 Prepare working software, a demo video, a one-page PDF, code PDF and project ZIP for confirmed DSH Hacks V2 requirements. A six-slide deck and executive summary are optional supporting material. Preserve official schedule conflicts and authenticated-form ambiguities in `docs/COMPETITION.md`. No entry, eligibility declaration or legal attestation can be claimed before the legitimate account flow succeeds.
 
 Use pinned dependencies, bounded streamed bodies, no patient persistence and non-root container packaging. Docker build verification remains unavailable without a daemon. These choices are not completed production or clinical certification.
+
+
+## ADR 010 — Canonical long-term runtime (2026-12-01)
+
+Continue on the Python API and matching local frontend. Freeze the October Worker as a historical demo; disable current-frontend synchronization into its narrower API. This avoids implementing every new safety rule twice. Legacy 34-case parity remains a regression check of the old contract only.
+
+## ADR 011 — Independent OCR and evidence integrity (2026-12-01)
+
+Use optional local Tesseract English OCR behind MedicationExtractor. Mock stays the default. OCR retains literal transcript lines and normalized image boxes with incomplete coverage. Image extraction returns an ephemeral per-process HMAC receipt covering source identity, evidence and original observations. Modified or stale image claims abstain. The optional unbenchmarked model adapter is review-only even with independent OCR anchors: occurrence alone cannot validate cross-medication association. Keys are never required for local work.
+
+## ADR 012 — Explicit administration semantics (2026-12-01)
+
+Keep product strength, administered unit/volume, duration and complex regimen separate. Compare supported tablet/capsule/mL/unit counts using exact decimals and simple day/week durations. Do not derive a dose from strength or choose clinical intent. Concentrations are displayed with denominators and still require review; conditional/taper/PRN instructions abstain even if text agrees. Missing fields are not inferred.
+
+## ADR 013 — Bounded, transient document processing (2026-12-01)
+
+Local OCR uses stdin/stdout with deadline/output/concurrency limits; PDF text extraction runs in a disposable subprocess with wall-clock deadline and Linux CPU/memory limits. Reject unsupported image formats and binary-as-text. Limit request sizes, concurrent work and per-client request counts, reject cross-origin writes, suppress input in validation errors and remove remote fonts. These implementation controls do not replace deployment-specific access controls or independent security/clinical review.

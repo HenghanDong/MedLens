@@ -1,3 +1,5 @@
+> Historical competition material (October 2026). This document is retained for provenance; it is not the current product roadmap, release status or submission task. See the root README for the long-term project.
+
 # DSH Hacks V2 submission handoff
 
 Updated 2026-10-16. Prepared materials are not a submission receipt. **No entry has been submitted; no eligibility/legal declarations have been accepted.**

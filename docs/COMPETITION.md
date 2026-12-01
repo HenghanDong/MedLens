@@ -1,3 +1,5 @@
+> Historical competition material (October 2026). This document is retained for provenance; it is not the current product roadmap, release status or submission task. See the root README for the long-term project.
+
 # DSH Hacks V2 competition requirements
 
 Verified against official public Devpost pages on **2026-10-15**. This is a source inventory and preparation checklist, not a submission receipt. No registration, login, attestation or submission action was performed.

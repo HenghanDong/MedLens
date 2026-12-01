@@ -1,3 +1,5 @@
+> Historical competition snapshot. Current long-term implementation and exact limits: [2026-12-01 report](LONGTERM_REPORT.zh-CN.md).
+
 # Final packaging audit
 
 Independent bounded audit on 2026-10-16. This is a snapshot before final publication/package refresh, not a submission receipt. The reviewer did not read `.env`, use a real model credential, invoke paid inference, publish the site or make declarations for the user.

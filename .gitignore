@@ -17,3 +17,14 @@ artifacts/
 
 .medlens-pitch-build/
 tmp/
+
+# Private input and local evaluation workspaces
+private-data/
+local-data/
+.ocr-cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Generated human-readable release reports
+output/

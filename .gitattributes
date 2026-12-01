@@ -4,3 +4,7 @@
 *.webm binary
 *.png binary
 *.jpg binary
+
+# Competition assets remain in history but are excluded from source release archives.
+submission/ export-ignore
+.medlens-pitch-build/ export-ignore

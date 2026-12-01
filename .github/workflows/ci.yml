@@ -1,0 +1,73 @@
+name: Offline checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  EXTRACTOR_PROVIDER: mock
+  MEDLENS_ALLOW_PAID_INFERENCE: 'false'
+  OPENAI_API_KEY: ''
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - name: Install locked Python dependencies
+        run: python -m pip install -r requirements-lock.txt
+      - name: Check release files without printing secret contents
+        run: python scripts/check-public-release.py
+      - name: Python regression suite (no paid APIs)
+        run: python -m pytest backend/tests tests -q
+      - name: Synthetic deterministic evaluation
+        run: |
+          python -m evaluation.run
+          python -m evaluation.extraction
+          python -m evaluation.vision
+          python -m evaluation.longterm
+          python scripts/check-evaluation-results.py
+      - name: Frozen legacy demo contract
+        run: |
+          node --test sites/medlens/worker/core.test.mjs
+          MEDLENS_PYTHON=python node scripts/verify-hosted-parity.mjs
+          bash sites/medlens/scripts/build.sh
+          node sites/medlens/scripts/validate-artifact.mjs
+
+  local-ocr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install local OCR engine and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y tesseract-ocr tesseract-ocr-eng
+          python -m pip install -r requirements-lock.txt
+      - name: OCR integration tests
+        run: python -m pytest tests -q -k ocr
+      - name: Measure actual OCR separately from replay
+        run: python -m evaluation.local_ocr

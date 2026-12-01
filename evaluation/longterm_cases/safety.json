@@ -1,0 +1,166 @@
+{
+  "dataset": "Independent fictional medication-use regression cases, December 2026",
+  "license": "CC0-1.0",
+  "clinical_validation": false,
+  "cases": [
+    {
+      "id": "unit-dose-one-vs-two",
+      "left": {
+        "dose_raw": "1 tablet"
+      },
+      "right": {
+        "dose_raw": "2 tablets"
+      },
+      "expect": "difference",
+      "required": "DOSE_MISMATCH"
+    },
+    {
+      "id": "volume-dose-five-vs-ten",
+      "left": {
+        "dose_raw": "5 mL"
+      },
+      "right": {
+        "dose_raw": "10 mL"
+      },
+      "expect": "difference",
+      "required": "DOSE_MISMATCH"
+    },
+    {
+      "id": "dose-missing-one-side",
+      "left": {
+        "dose_raw": "1 tablet"
+      },
+      "right": {},
+      "expect": "review"
+    },
+    {
+      "id": "duration-seven-vs-fourteen",
+      "left": {
+        "dose_raw": "1 tablet",
+        "duration_raw": "7 days"
+      },
+      "right": {
+        "dose_raw": "1 tablet",
+        "duration_raw": "14 days"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "duration-missing",
+      "left": {
+        "duration_raw": "7 days"
+      },
+      "right": {},
+      "expect": "review"
+    },
+    {
+      "id": "prn-vs-scheduled",
+      "left": {
+        "regimen_raw": "as needed for pain"
+      },
+      "right": {
+        "regimen_raw": "scheduled"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "prn-indication-difference",
+      "left": {
+        "regimen_raw": "as needed for pain"
+      },
+      "right": {
+        "regimen_raw": "as needed for fever"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "taper-unparsed-both",
+      "left": {
+        "regimen_raw": "2 tablets for 3 days then 1 tablet"
+      },
+      "right": {
+        "regimen_raw": "2 tablets for 3 days then 1 tablet"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "alternating-schedule",
+      "left": {
+        "regimen_raw": "every other day"
+      },
+      "right": {
+        "regimen_raw": "every day"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "dose-mass-vs-unit",
+      "left": {
+        "dose_raw": "500 mg"
+      },
+      "right": {
+        "dose_raw": "1 tablet"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "ambiguous-dose-text",
+      "left": {
+        "dose_raw": "1 or 2 tablets"
+      },
+      "right": {
+        "dose_raw": "1 or 2 tablets"
+      },
+      "expect": "review"
+    },
+    {
+      "id": "unit-dose-same",
+      "left": {
+        "dose_raw": "1 tablet"
+      },
+      "right": {
+        "dose_raw": "1 tablet"
+      },
+      "expect": "match"
+    },
+    {
+      "id": "volume-dose-same",
+      "left": {
+        "dose_raw": "5 mL"
+      },
+      "right": {
+        "dose_raw": "5 mL"
+      },
+      "expect": "match"
+    },
+    {
+      "id": "dose-singular-plural",
+      "left": {
+        "dose_raw": "1 tablet"
+      },
+      "right": {
+        "dose_raw": "1 tablets"
+      },
+      "expect": "match"
+    },
+    {
+      "id": "ingredient-identical-basic",
+      "left": {},
+      "right": {},
+      "expect": "match"
+    },
+    {
+      "id": "strength-dose-separation",
+      "left": {
+        "strength_raw": "500 mg",
+        "dose_raw": "2 tablets"
+      },
+      "right": {
+        "strength_raw": "1000 mg",
+        "dose_raw": "1 tablet"
+      },
+      "expect": "difference",
+      "required": "STRENGTH_MISMATCH"
+    }
+  ]
+}

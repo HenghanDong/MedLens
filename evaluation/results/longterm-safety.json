@@ -1,0 +1,214 @@
+{
+  "generated_at": "2026-12-01T11:08:01.344320+00:00",
+  "dataset": "Independent fictional medication-use regression cases, December 2026",
+  "metrics": {
+    "cases": 16,
+    "passed": 16,
+    "risk_cases": 12,
+    "control_cases": 4,
+    "false_assured_matches": 0,
+    "missed_control_matches": 0,
+    "unsafe_phrase_cases": 0
+  },
+  "cases": [
+    {
+      "id": "unit-dose-one-vs-two",
+      "expectation": "difference",
+      "required": "DOSE_MISMATCH",
+      "actual": [
+        "DOSE_MISMATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "volume-dose-five-vs-ten",
+      "expectation": "difference",
+      "required": "DOSE_MISMATCH",
+      "actual": [
+        "DOSE_MISMATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "dose-missing-one-side",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "duration-seven-vs-fourteen",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "duration-missing",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "prn-vs-scheduled",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "prn-indication-difference",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "taper-unparsed-both",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "alternating-schedule",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "dose-mass-vs-unit",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "ambiguous-dose-text",
+      "expectation": "review",
+      "required": null,
+      "actual": [
+        "UNCERTAIN"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "unit-dose-same",
+      "expectation": "match",
+      "required": null,
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "volume-dose-same",
+      "expectation": "match",
+      "required": null,
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "dose-singular-plural",
+      "expectation": "match",
+      "required": null,
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "ingredient-identical-basic",
+      "expectation": "match",
+      "required": null,
+      "actual": [
+        "MATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    },
+    {
+      "id": "strength-dose-separation",
+      "expectation": "difference",
+      "required": "STRENGTH_MISMATCH",
+      "actual": [
+        "DOSE_MISMATCH",
+        "STRENGTH_MISMATCH"
+      ],
+      "passed": true,
+      "false_assured_match": false,
+      "missed_control_match": false,
+      "unsafe_phrase": false
+    }
+  ],
+  "limitations": [
+    "Fictional hand-authored software regression cases; not clinical validation.",
+    "No recognition model or real image accuracy is evaluated.",
+    "Safety phrase check covers selected phrases only; it is not comprehensive.",
+    "No human review usability study has been conducted."
+  ]
+}

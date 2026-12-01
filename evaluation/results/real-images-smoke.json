@@ -1,0 +1,123 @@
+{
+  "generated_at": "2026-12-01T11:08:06.977273+00:00",
+  "provider": "local_ocr",
+  "engine": "tesseract 5.5.5",
+  "manifest_sha256": "439be4712c2d5b1cc149e9610bda2e6f5a7cd4d9dcd78fee6fe868dfea8b5b81",
+  "method": "Three licensed public photographs, manually inspected before running. Two images have partial name/strength targets; one is a loose-pill negative control. Literal casefolded/whitespace-free transcript containment and structured equality are measured separately. Includes one non-English foil stress image. Provider measurement bypasses quality gate; API measurement includes it. No dataset-driven tuning. Not held out, clinical, or representative.",
+  "summary": {
+    "images": 3,
+    "name_strength_targets": 4,
+    "transcript_targets_found": 2,
+    "structured_targets_found": 0,
+    "api_targets_found": 0,
+    "api_requests_succeeded": 3,
+    "negative_controls": 1,
+    "negative_controls_passed": 1
+  },
+  "cases": [
+    {
+      "case_id": "commons-metformin-box",
+      "sha256": "28c83e481f499e9aeff810c18c8dd3c5b8635832979ab97de9a7042318e972cc",
+      "scope": "English printed packaging; partial field probe, not a complete medication instruction",
+      "visible_fields": {
+        "drug_name_raw": "Metformin",
+        "strength_raw": "500mg",
+        "dose_form_raw": "Tablets"
+      },
+      "transcript_field_hits": {
+        "drug_name_raw": true,
+        "strength_raw": true
+      },
+      "structured_field_hits": {
+        "drug_name_raw": false,
+        "strength_raw": false
+      },
+      "api_field_hits": {
+        "drug_name_raw": false,
+        "strength_raw": false
+      },
+      "provider_record_count": 0,
+      "predicted_fields": [],
+      "ocr_transcript": ": _\u2014S ; 84 any\nHealthcare \u00ab Film Coated Tablets Wig\nettormin \u00a2\n500mg Tablets \u20184\nMetformin hydrochloride a\n4\ni\nFh tt es Pa So: AS ek eS oii \u20182; * a. S's",
+      "api_status": 200,
+      "api_quality": {
+        "status": "NEEDS_REVIEW",
+        "issues": [
+          "Automated image checks cannot establish readability, crop completeness or perspective. Confirm every extracted field.",
+          "Local OCR is fallible. Check the highlighted source for every field; a score is not a medical accuracy probability.",
+          "Only English printed labels and conservative literal patterns are supported. Missing or unparsed text remains in the transcript. Source coverage is incomplete.",
+          "No supported medication record was parsed. Review the OCR transcript and enter the visible fields manually."
+        ]
+      },
+      "api_record_count": 0,
+      "expected_no_medication_records": false,
+      "negative_control_passed": null,
+      "all_provider_sources_incomplete": true
+    },
+    {
+      "case_id": "commons-metformin-foil",
+      "sha256": "ee1d952aa254c1acdecacaa55a958acfa1c896a08804e8082511c2d830cbbd7b",
+      "scope": "Out-of-English-language stress probe; not a supported clinical instruction",
+      "visible_fields": {
+        "drug_name_raw": "METFORMIN HCl",
+        "strength_raw": "500 mg",
+        "dose_form_raw": "TABLET"
+      },
+      "transcript_field_hits": {
+        "drug_name_raw": false,
+        "strength_raw": false
+      },
+      "structured_field_hits": {
+        "drug_name_raw": false,
+        "strength_raw": false
+      },
+      "api_field_hits": {
+        "drug_name_raw": false,
+        "strength_raw": false
+      },
+      "provider_record_count": 0,
+      "predicted_fields": [],
+      "ocr_transcript": "ee a tg a \u2018 t. 4 4 ee. -: eee ES .\nnp gt WE ay} \u2014\u2014 00 mg 3 a a hl aE Sg aaa Beaute\n3 Bi ' vas \u2018Z \u2014\u2014ae oa \u2014_ onoed +* * pe ey i > \u2018\neae _- e Comp ny a a4 at A feos fi\nry , \u20184 ee \u2014\u2014\u2014 _ et \\ ee cae? 4 *\nfa ae te 4 \u2014\u2014_ = De se en\nvs, 4 f te \u2014_ centonel == VETFORIVIN Hc! : a Se \\e 7 igs aa 7A\nr ;. 1 Bt. in ~ seer T 4 rere \u2018 - : . pe Bs\npe ioe gk \u2014 a ; = . = ey ees eh. a } Mak\n, \u201cat 1, = z : Ri \u2014. FOOURS! Vic an Bar a uy\nCarte re Tus 500.me HARM JAY re a Hey 25\nteens = a. Tt i oh a ee\na See : x | \u2018S . . a 2 a |\nrs Pepeat ae renee a ft CMO GENERIK METFORMIN 4G ee 3 8. qu Ses eee +\n: ac Seay): \u2014 \u201d \u00bb eae \u2014\u2014 a\u2019 Tee 5 EL + \u00a5 oe =\nee a St g a \u2014\u2014\u2014 \u2014 uid iz Ses, ok A ee i oa }\npee ita ad cy > E = \u2014\u2014\" . == - atk \u00a9 te eke > at\npith Wid ae ie ett Se \u2014\u2014\u2014 SS \u2014 ee Pes} Sa & seen\nby, i } af pak a He i if fla i = duksi oleh: ee ; = \u201c a4 epee - = x Ge 4 *\nfi i a at eo 2 ht ei iw \u2014\u2014 \u2014 = ar ny ee, i? * a -\nNines See Pe eee \u2014\u2014> Kal _ 500 me == ae ee Stig ies\na le A Ai WEE OE a cnt Hep \u2014- \u2014 ON = \u2014 oer eS 4 a ee Le\nWr Be oh Baa \u2018 \\ = Ss, a Soe CY ae 8 aa Se <q, 7S\nFy ae Ar ey a <= \u2014 \u2014\u2014\u2014 \u2014> 3 7 Se | es\neo ke See SSS EAP I 7 _ ee\na Re se ahs \u2014 a ae os ae eval\nMN ew En i rere ae eK",
+      "api_status": 200,
+      "api_quality": {
+        "status": "NEEDS_REVIEW",
+        "issues": [
+          "Automated image checks cannot establish readability, crop completeness or perspective. Confirm every extracted field.",
+          "Local OCR is fallible. Check the highlighted source for every field; a score is not a medical accuracy probability.",
+          "Only English printed labels and conservative literal patterns are supported. Missing or unparsed text remains in the transcript. Source coverage is incomplete.",
+          "No supported medication record was parsed. Review the OCR transcript and enter the visible fields manually."
+        ]
+      },
+      "api_record_count": 0,
+      "expected_no_medication_records": false,
+      "negative_control_passed": null,
+      "all_provider_sources_incomplete": true
+    },
+    {
+      "case_id": "commons-pill-only-negative",
+      "sha256": "04b274b25bfe62ac90c614419ee62190e6dda8269d09ae468127163964608e55",
+      "scope": "Negative control: do not infer ingredient or strength from pill appearance, filename or page description",
+      "visible_fields": {},
+      "transcript_field_hits": {},
+      "structured_field_hits": {},
+      "api_field_hits": {},
+      "provider_record_count": 0,
+      "predicted_fields": [],
+      "ocr_transcript": ": . es.\n\u00ab es ~~,\ni %\nr oa, # fe\n\u2014\" A a4 if",
+      "api_status": 200,
+      "api_quality": {
+        "status": "NEEDS_REVIEW",
+        "issues": [
+          "Automated image checks cannot establish readability, crop completeness or perspective. Confirm every extracted field.",
+          "Local OCR is fallible. Check the highlighted source for every field; a score is not a medical accuracy probability.",
+          "Only English printed labels and conservative literal patterns are supported. Missing or unparsed text remains in the transcript. Source coverage is incomplete.",
+          "No supported medication record was parsed. Review the OCR transcript and enter the visible fields manually."
+        ]
+      },
+      "api_record_count": 0,
+      "expected_no_medication_records": true,
+      "negative_control_passed": true,
+      "all_provider_sources_incomplete": true
+    }
+  ]
+}

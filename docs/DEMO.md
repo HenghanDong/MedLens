@@ -1,3 +1,5 @@
+> Historical competition material (October 2026). This document is retained for provenance; it is not the current product roadmap, release status or submission task. See the root README for the long-term project.
+
 # Offline demo and video
 
 Updated 2026-10-16. Use only fictional medication evidence. The current video is `submission/MedLens-Demo.mp4`, approximately 82 seconds of actual local application interaction. Captions, original recording and provenance are in `submission/demo/`; this is not a credential-backed vision demonstration.

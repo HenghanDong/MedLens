@@ -2,6 +2,7 @@ import re
 from decimal import Decimal, InvalidOperation
 import httpx
 from .models import MedicationObservation, NormalizedMedication
+from .regimen import normalized_dose, normalized_duration, normalized_concentration, COMPLEX
 
 # Small explicit synthetic-demo vocabulary. Not a complete clinical terminology.
 DEMO_TERMS = {
@@ -49,7 +50,9 @@ def normalized_base(o):
     route={'po':'oral','by mouth':'oral','orally':'oral'}.get(route,route)
     form=clean(o.dose_form_raw)
     form={'tablets':'tablet','capsules':'capsule'}.get(form,form)
-    return NormalizedMedication(observation_id=o.observation_id,strength=amount,unit=unit,route=route or None,dose_form=form or None,normalized_frequency=frequency(o.frequency_raw))
+    quantity,dose_unit=normalized_dose(o.dose_raw)
+    instruction=' '.join(v for v in [o.instruction_raw,o.regimen_raw,o.frequency_raw] if v)
+    return NormalizedMedication(observation_id=o.observation_id,strength=amount,unit=unit,route=route or None,dose_form=form or None,normalized_frequency=frequency(o.frequency_raw),dose_quantity=quantity,dose_unit=dose_unit,duration=normalized_duration(o.duration_raw),complex_regimen=bool(COMPLEX.search(instruction)),concentration=normalized_concentration(o.strength_raw))
 
 class TerminologyService:
     def __init__(self, mode='demo', transport=None):

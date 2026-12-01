@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "reviewed_on": "2026-12-01",
+  "purpose": "Three permitted public photographs for external-image software smoke measurements. Not held out, representative, clinical, or a medication identity reference standard.",
+  "cases": [
+    {
+      "case_id": "commons-metformin-box",
+      "image_path": "images/metformin-box.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Metformin_500mg_Tablets.jpg",
+      "author": "User:Ash (photographer); current Commons crop by Doc James",
+      "license": "Public domain dedication",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Metformin_500mg_Tablets.jpg#Licensing",
+      "changes": "None; current Commons original retained byte-for-byte. Commons identifies an earlier crop.",
+      "capture_conditions": "English cardboard carton, perspective and glare; tablets visible below.",
+      "scope": "English printed packaging; partial field probe, not a complete medication instruction",
+      "visible_fields": {
+        "drug_name_raw": "Metformin",
+        "strength_raw": "500mg",
+        "dose_form_raw": "Tablets"
+      },
+      "unavailable_fields": [
+        "frequency_raw",
+        "dose_raw",
+        "route_raw",
+        "duration_raw"
+      ],
+      "expected_no_medication_records": false,
+      "sha256": "28c83e481f499e9aeff810c18c8dd3c5b8635832979ab97de9a7042318e972cc",
+      "bytes": 704511,
+      "split": "external_smoke_v1",
+      "annotation_provenance": "Manually inspected visible image pixels by a development agent before OCR execution; no clinician annotation.",
+      "privacy_review": "No visible patient name, address, prescription identity or contact details observed."
+    },
+    {
+      "case_id": "commons-metformin-foil",
+      "image_path": "images/metformin-foil.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Metformin_Obat_Deabetes.jpg",
+      "author": "SATELIT BM9",
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "changes": "None; original JPEG retained byte-for-byte.",
+      "capture_conditions": "Indonesian blister foil with repeated printed medication name and strength, specular glare and curvature.",
+      "scope": "Out-of-English-language stress probe; not a supported clinical instruction",
+      "visible_fields": {
+        "drug_name_raw": "METFORMIN HCl",
+        "strength_raw": "500 mg",
+        "dose_form_raw": "TABLET"
+      },
+      "unavailable_fields": [
+        "frequency_raw",
+        "dose_raw",
+        "route_raw",
+        "duration_raw"
+      ],
+      "expected_no_medication_records": false,
+      "sha256": "ee1d952aa254c1acdecacaa55a958acfa1c896a08804e8082511c2d830cbbd7b",
+      "bytes": 3715804,
+      "split": "external_smoke_v1",
+      "annotation_provenance": "Manually inspected visible image pixels by a development agent before OCR execution; no clinician annotation.",
+      "privacy_review": "No visible patient name, address, prescription identity or contact details observed."
+    },
+    {
+      "case_id": "commons-pill-only-negative",
+      "image_path": "images/ibuprofen-tablets.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:200mg_ibuprofen_tablets.jpg",
+      "author": "Ragesoss",
+      "license": "CC-BY-SA-3.0 (selected from dual licensing)",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "changes": "None; original JPEG retained byte-for-byte.",
+      "capture_conditions": "Loose tablets with imprint and broken tablets; no packaging or medication-name/strength text.",
+      "scope": "Negative control: do not infer ingredient or strength from pill appearance, filename or page description",
+      "visible_fields": {},
+      "unavailable_fields": [
+        "drug_name_raw",
+        "strength_raw",
+        "frequency_raw",
+        "dose_raw",
+        "route_raw",
+        "duration_raw"
+      ],
+      "expected_no_medication_records": true,
+      "sha256": "04b274b25bfe62ac90c614419ee62190e6dda8269d09ae468127163964608e55",
+      "bytes": 255056,
+      "split": "external_smoke_v1",
+      "annotation_provenance": "Manually inspected visible image pixels by a development agent before OCR execution; no clinician annotation.",
+      "privacy_review": "No visible patient name, address, prescription identity or contact details observed."
+    }
+  ]
+}

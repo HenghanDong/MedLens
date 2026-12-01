@@ -1,3 +1,5 @@
+> Historical competition snapshot. Current long-term implementation and exact limits: [2026-12-01 report](LONGTERM_REPORT.zh-CN.md).
+
 # Project status
 
 Updated 2026-10-16.

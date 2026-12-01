@@ -23,6 +23,15 @@ class Evidence(Model):
     page: int | None = None
     image_reference: str | None = None
     bounding_box: list[float] | None = None
+    kind: Literal['source_text','ocr','fixture','model','manual'] = 'source_text'
+
+    @model_validator(mode='after')
+    def validate_box(self):
+        if self.bounding_box is not None:
+            import math
+            if len(self.bounding_box) != 4 or any(not math.isfinite(x) or x < 0 for x in self.bounding_box) or self.bounding_box[2] <= 0 or self.bounding_box[3] <= 0:
+                raise ValueError('Evidence boxes require finite nonnegative x/y and positive width/height.')
+        return self
 
 class MedicationObservation(Model):
     observation_id: str = Field(default_factory=lambda: str(uuid4()),max_length=100)
@@ -33,6 +42,9 @@ class MedicationObservation(Model):
     route_raw: str | None = None
     instruction_raw: str | None = None
     frequency_raw: str | None = None
+    dose_raw: str | None = None
+    duration_raw: str | None = None
+    regimen_raw: str | None = None
     confidence: float = Field(default=1,ge=0,le=1)
     confirmed: bool = False
     evidence: list[Evidence] = Field(default_factory=list,max_length=30)
@@ -47,6 +59,11 @@ class NormalizedMedication(Model):
     dose_form: str | None = None
     route: str | None = None
     normalized_frequency: str | None = None
+    dose_quantity: str | None = None
+    dose_unit: str | None = None
+    duration: str | None = None
+    complex_regimen: bool = False
+    concentration: str | None = None
     normalization_method: str = 'unresolved'
     normalization_confidence: float = 0
     ambiguity_status: str = 'unresolved'

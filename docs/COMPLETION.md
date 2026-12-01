@@ -1,3 +1,5 @@
+> Historical competition snapshot. Current long-term implementation and exact limits: [2026-12-01 report](LONGTERM_REPORT.zh-CN.md).
+
 # Delivery report
 
 Updated 2026-10-16. The requested offline MedLens prototype is implemented. The updated offline-image source is publicly deployed and passed current public API and desktop/mobile browser verification.
