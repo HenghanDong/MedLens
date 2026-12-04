@@ -6,15 +6,17 @@ MedLens turns source text and supported label images into medication observation
 
 **Research prototype. Not clinically validated. Use fictional data when trying the public or development demos.**
 
-![Evidence review with a fictional medication label](docs/screenshots/08-offline-fixture-review.png)
+![Evidence review with a fictional medication label](docs/screenshots/v03-review-desktop.jpg)
 
-[中文升级与功能报告](docs/LONGTERM_REPORT.zh-CN.md) · [当前评估说明](docs/EVALUATION.md)
+[v0.3 中文功能报告](docs/V03_REPORT.zh-CN.md) · [v0.2 历史报告](docs/LONGTERM_REPORT.zh-CN.md) · [当前评估说明](docs/EVALUATION.md)
 
 ## What works
 
 - Paste a medication list or upload a UTF-8 text file or supported PDF text layer.
 - Run without a model account or API key. Default `mock` mode replays annotations only for the 24 known synthetic images, with explicit labels; it does not read arbitrary photos.
 - Use the optional local OCR adapter to read English text in new supported images. The separately installed OCR engine runs locally. Its output is fallible and every extracted field requires review.
+- Crop, rotate and reread selected image regions with selectable page layouts; inspect conservative cross-line proposals.
+- Save human transcription separately from OCR, with source regions, original fields and an append-only signed review history. Reviewer identity is self-reported.
 - Preserve raw source information, extraction provenance, human confirmation and corrections; inspect the evidence when comparing records.
 - Compare supported medication identities, strength, frequency, form, route, dose and duration conservatively. Complex or incomplete instructions remain review items.
 - Use a small labeled offline terminology vocabulary, or explicitly choose live RxNorm lookup. Approximate matches remain candidates for confirmation.
@@ -93,6 +95,10 @@ Requests are processed without a patient database. That alone is not a privacy o
 | `submission/` | Archived competition assets; not the current roadmap |
 
 The [historical public demo](https://medlens-evidence-reconciliation.satiny-sole-7547.chatgpt.site) illustrates the older mock workflow. It has not acquired new local capabilities merely because this repository changed. Frontend synchronization into that older runtime is deliberately disabled. Build the frozen archive, if needed, with `bash sites/medlens/scripts/build.sh`; `node scripts/build-hosted.mjs` exits with an explanation instead of overwriting its API/UI contract.
+
+## v0.3 workflow and release
+
+See [deployment and signing](docs/DEPLOYMENT.md), [formative user-study protocol](docs/USER_STUDY.md) and the [v0.3 report](docs/V03_REPORT.zh-CN.md). The study protocol is prepared; no participant study or clinical validation has been completed. Human transcripts never count as OCR benchmark success.
 
 ## Contribute and reuse
 

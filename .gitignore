@@ -28,3 +28,7 @@ htmlcov/
 
 # Generated human-readable release reports
 output/
+
+# Python package build outputs
+build/
+dist/

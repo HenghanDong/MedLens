@@ -23,6 +23,11 @@ async def reconcile(request: ReconcileRequest, service=None):
             return any(e.field == field and e.confidence >= .8 and re.search(pattern, e.original_text) and anchored(o,e) for e in o.evidence)
         def anchored(o,e):
             source=sources[o.source_id]
+            if o.review_status=='human_transcribed':
+                reviewed=next((row for row in source.metadata.get('reviewed_observations',[]) if isinstance(row,dict) and row.get('observation_id')==o.observation_id),None)
+                fields=('drug_name_raw','strength_raw','frequency_raw','route_raw','dose_form_raw','instruction_raw','dose_raw','duration_raw','regimen_raw')
+                return valid_receipt(source) and bool(reviewed) and e.kind=='manual' and e.model_dump() in reviewed.get('evidence',[]) and all(reviewed.get(field)==getattr(o,field) for field in fields)
+            if e.kind=='manual':return False
             if e.kind=='model':return False
             # OCR occurrence alone cannot validate a model's association of a
             # strength/instruction to a particular medicine in a multi-row image.
@@ -57,7 +62,8 @@ async def reconcile(request: ReconcileRequest, service=None):
         if not supported:
             kind='UNCERTAIN'
             explanation='The available evidence does not verify the proposed comparison. Confirm each field against the original source.'
-        findings.append({'discrepancy_id':str(uuid4()),'type':kind,'medication':medication,'source_values':values,'evidence':evidence,'verification':'supported' if supported and kind!='UNCERTAIN' else 'uncertain','confidence':min([o.confidence for o in observations] or [0]) if supported else 0,'requires_review':kind!='MATCH' or not supported,'explanation':explanation if supported else explanation+' Evidence could not fully verify this comparison; confirm against the original source.'})
+        human=any(o.review_status=='human_transcribed' for o in observations)
+        findings.append({'discrepancy_id':str(uuid4()),'type':kind,'medication':medication,'source_values':values,'evidence':evidence,'verification':('human_reviewed' if human else 'supported') if supported and kind!='UNCERTAIN' else 'uncertain','evidence_basis':'self_reported_human_transcription' if human else 'machine_or_supplied_text','confidence':None if human else min([o.confidence for o in observations] or [0]) if supported else 0,'requires_review':kind!='MATCH' or not supported,'explanation':explanation if supported else explanation+' Evidence could not fully verify this comparison; confirm against the original source.'})
     groups=defaultdict(list)
     for o in request.observations:
         n=lookup[o.observation_id]

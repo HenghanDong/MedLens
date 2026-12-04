@@ -1,0 +1,43 @@
+name: Draft source release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  source-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      EXTRACTOR_PROVIDER: mock
+      MEDLENS_ALLOW_PAID_INFERENCE: 'false'
+      OPENAI_API_KEY: ''
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install locked dependencies
+        run: python -m pip install -r requirements-lock.txt
+      - name: Validate version and source
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python -c 'import os; from backend.version import __version__; assert os.environ["RELEASE_TAG"] == "v" + __version__'
+          python scripts/check-public-release.py
+          python -m pytest backend/tests tests -q
+          python -m evaluation.longterm
+      - name: Package source with exact revision and checksum
+        run: |
+          mkdir -p release
+          git archive --format=zip --prefix=medlens/ HEAD -o release/medlens-source.zip
+          cd release
+          sha256sum medlens-source.zip > SHA256SUMS
+      - name: Create reviewable draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$RELEASE_TAG" release/medlens-source.zip release/SHA256SUMS --draft --verify-tag --title "$RELEASE_TAG" --notes "Source research prototype. See README and evaluation reports for scope and limitations; no clinical validation is claimed."

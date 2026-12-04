@@ -47,7 +47,35 @@ class MedicationObservation(Model):
     regimen_raw: str | None = None
     confidence: float = Field(default=1,ge=0,le=1)
     confirmed: bool = False
+    review_status: Literal['machine','human_transcribed'] = 'machine'
     evidence: list[Evidence] = Field(default_factory=list,max_length=30)
+
+class ImageProcessingOptions(Model):
+    region: list[float] | None = None
+    rotation: Literal[0,90,180,270] = 0
+    segmentation: Literal[3,6,11] = 6
+    parent_source_id: str | None = Field(default=None,max_length=100)
+
+    @model_validator(mode='after')
+    def valid_region(self):
+        import math
+        if self.region is not None:
+            if len(self.region)!=4 or any(not math.isfinite(x) for x in self.region):raise ValueError('Choose a finite x/y/width/height region.')
+            x,y,w,h=self.region
+            if x<0 or y<0 or w<=0 or h<=0 or x+w>1.000001 or y+h>1.000001:raise ValueError('Image region must fit within the original image.')
+        return self
+
+class HumanReviewRequest(Model):
+    source: SourceDocument
+    observation: MedicationObservation
+    reviewer_label: str = Field(min_length=1,max_length=100)
+    reason: str = Field(min_length=1,max_length=1000)
+    field_regions: dict[str,list[float]] = Field(default_factory=dict)
+
+    @model_validator(mode='after')
+    def nonempty_labels(self):
+        if not self.reviewer_label.strip() or not self.reason.strip():raise ValueError('Enter a reviewer label and a review reason.')
+        return self
 
 class NormalizedMedication(Model):
     observation_id: str

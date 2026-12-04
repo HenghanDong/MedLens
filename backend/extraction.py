@@ -4,10 +4,11 @@ import asyncio
 import json
 import subprocess
 import sys
+import hashlib
 from pathlib import Path
 from uuid import uuid4
-from PIL import Image, ImageFilter, ImageStat, UnidentifiedImageError
-from .models import SourceDocument, MedicationObservation, Evidence
+from PIL import Image, ImageOps, ImageFilter, ImageStat, UnidentifiedImageError
+from .models import SourceDocument, MedicationObservation, Evidence, ImageProcessingOptions
 from .extractors import get_extractor, OpenAIMedicationExtractor
 from .regimen import instruction_fragments
 from .provenance import seal_source
@@ -66,8 +67,9 @@ def text_observations(source):
     source.metadata['unparsed_line_count']=nonempty-parsed
     return rows
 
-async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=None,provider_name:str|None=None):
+async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=None,provider_name:str|None=None,image_options:ImageProcessingOptions|None=None):
     issues=[];rows=[];mode='manual';quality='PASS'
+    if image_options and not data:raise ValueError('Image options require an image upload.')
     if data:
         source.metadata['evidence_origin']='uploaded_document_or_image'
         source.metadata['source_coverage']='incomplete'
@@ -76,6 +78,7 @@ async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=N
         if suffix and suffix not in {'.txt','.pdf','.png','.jpg','.jpeg','.webp'}:
             raise ValueError('Only PNG, JPEG, WEBP, PDF and UTF-8 text files are supported.')
         if filename and filename.lower().endswith('.txt'):
+            if image_options:raise ValueError('Image options require an image upload, not a text file.')
             try: source.text=data.decode('utf-8-sig')
             except UnicodeDecodeError: raise ValueError('Text files must use UTF-8 encoding.')
             if any(ord(c)<32 and c not in '\n\r\t' for c in source.text):raise ValueError('Text files must contain readable text, not binary data.')
@@ -83,6 +86,7 @@ async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=N
             mode='text_file'
             source.metadata['evidence_origin']='uploaded_text'
         elif data.startswith(b'%PDF'):
+            if image_options:raise ValueError('Image regions apply only to image uploads, not PDFs.')
             pages=await asyncio.to_thread(read_pdf,data)
             source.text='\n'.join(pages)
             source.metadata['pdf_pages']=pages
@@ -97,8 +101,22 @@ async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=N
                 im=Image.open(io.BytesIO(data))
                 if im.format not in {'PNG','JPEG','WEBP'}:raise ValueError('Only PNG, JPEG and WEBP image contents are supported.')
                 if im.width*im.height>MAX_PIXELS:raise ValueError('Image exceeds the 20 megapixel limit.')
-                source.metadata.update({'image_width':im.width,'image_height':im.height,'bbox_format':'pixels_xywh'})
+                source.metadata.update({'image_width':im.width,'image_height':im.height,'bbox_format':'pixels_xywh','input_sha256':hashlib.sha256(data).hexdigest()})
                 im.load()
+                if image_options:
+                    original=ImageOps.exif_transpose(im).convert('RGB')
+                    source.metadata.update({'original_image_sha256':hashlib.sha256(data).hexdigest(),'original_width':original.width,'original_height':original.height,'image_transform':image_options.model_dump(),'ocr_segmentation':image_options.segmentation})
+                    region=image_options.region
+                    if region:
+                        x,y,w,h=region
+                        left,top=int(x*original.width),int(y*original.height)
+                        right,bottom=min(original.width,int((x+w)*original.width)),min(original.height,int((y+h)*original.height))
+                        if right-left<20 or bottom-top<20:raise ValueError('Choose a region at least 20 pixels wide and tall.')
+                        original=original.crop((left,top,right,bottom))
+                    if image_options.rotation:original=original.rotate(-image_options.rotation,expand=True)
+                    buffer=io.BytesIO();original.save(buffer,format='PNG');data=buffer.getvalue()
+                    im=original;im.format='PNG'
+                    source.metadata.update({'image_width':im.width,'image_height':im.height,'input_sha256':hashlib.sha256(data).hexdigest()})
                 gray=im.convert('L');preview=gray.copy();preview.thumbnail((512,512))
                 contrast=ImageStat.Stat(preview).stddev[0]
                 edge_image=preview.filter(ImageFilter.FIND_EDGES).crop((2,2,preview.width-2,preview.height-2))
@@ -106,7 +124,7 @@ async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=N
                 edges=edge_stats.mean[0]
                 edge_std=edge_stats.stddev[0]
                 hist=preview.histogram();bright=sum(hist[250:])/sum(hist)
-                if min(im.size)<400:issues.append('Image resolution is too low for reliable label reading.')
+                if min(im.size)<(100 if image_options and image_options.region else 400):issues.append('Image resolution is too low for reliable label reading.')
                 if contrast<12 or edges<2:issues.append('The image appears blurred or lacks readable contrast.')
                 if bright>.65 and contrast<30 and edge_std<8:issues.append('Strong brightness with little contrast may hide label text.')
                 if issues:quality='RETAKE'
@@ -136,9 +154,9 @@ async def extract(source:SourceDocument,data:bytes|None=None,filename:str|None=N
             issues.append('Some nonempty lines were not parsed. Coverage is incomplete; no absence claims can be made from this source.')
         if not rows:quality='NEEDS_REVIEW';issues.append('No supported medication rows found. Use name | strength | frequency | form | route, one medication per line.')
     if len(rows)>150:raise ValueError('Use at most 150 medication rows.')
-    if source.metadata.get('extraction_kind') in {'fixture_replay','local_ocr','ocr','model_inference'} or source.metadata.get('ocr_lines'):
-        source.metadata['extraction_observations']=[o.model_dump() for o in rows]
-        seal_source(source)
+    # Retain original parser output for text/PDF corrections as well as images.
+    source.metadata['extraction_observations']=[o.model_dump() for o in rows]
+    seal_source(source)
     return {'source':source.model_dump(mode='json'),'observations':[o.model_dump() for o in rows],'quality':{'status':quality,'issues':issues},'status':'NEEDS_CONFIRMATION' if rows else quality,'notes':['Extraction mode: '+mode+'.','Fields are extracted from supplied evidence; missing fields remain unknown. Confirm the observations before comparing.']}
 
 async def vision_extract(source,data,fmt):

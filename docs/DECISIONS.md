@@ -58,3 +58,11 @@ Keep product strength, administered unit/volume, duration and complex regimen se
 ## ADR 013 — Bounded, transient document processing (2026-12-01)
 
 Local OCR uses stdin/stdout with deadline/output/concurrency limits; PDF text extraction runs in a disposable subprocess with wall-clock deadline and Linux CPU/memory limits. Reject unsupported image formats and binary-as-text. Limit request sizes, concurrent work and per-client request counts, reject cross-origin writes, suppress input in validation errors and remove remote fonts. These implementation controls do not replace deployment-specific access controls or independent security/clinical review.
+
+## 2026-12-03 — Recover imperfect extraction without disguising human work
+
+Keep spatial associations conservative and unconfirmed; retain ambiguous alternatives for review instead of guessing. Add crop/rotation/segmentation controls to reread pixels with the existing extractor interface. Preserve original uploads and prior source versions during the browser session.
+
+Human correction is a separate signed ledger with a self-reported reviewer label and reason. It is neither authenticated identity nor OCR validation; comparison findings expose that basis and null confidence. This supports useful manual recovery while keeping machine recognition evaluation honest. No durable clinical audit record or participant study is claimed.
+
+Use an optional deployment-wide signing key for workers, retaining ephemeral defaults for local development. Canonicalize integer-valued JSON floats so browser serialization does not invalidate unchanged evidence. Changed fractional coordinates and history still fail integrity checks.

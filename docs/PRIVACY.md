@@ -13,13 +13,16 @@ This document describes the project architecture and intended handling rules. It
 | Explicitly enabled external model adapter | Image content may be sent to the configured external inference service; do not enable it without understanding that provider's handling terms |
 | Historical public Worker | Data goes to the hosted demonstration server; use fictional data only, not real medical documents |
 
+JSON export contains source text, metadata and histories, but does not embed uploaded image/PDF bytes. Preserve the original files separately if a later reviewer needs to reopen the pixels.
+
 The current service has no patient database. Request-scoped processing does not mean data never exists in browser memory, process memory, operating-system temporary storage, proxy buffers, crash reports or third-party network infrastructure.
 
 ## Application rules
 
 - Keep original evidence separate from corrections and derived fields.
 - Keep the current comparison in browser memory; do not silently persist patient data in localStorage, analytics or error trackers.
-- Clearing/resetting a session should remove visible sources, results and browser object URLs. This is not a secure erase guarantee for the device.
+- Crop/reread retains previous source versions and their review histories in browser memory and JSON exports. “Remove from comparison” removes an active source; archived versions remain until Clear all sources or reload.
+- Clearing/resetting a session should remove active and archived sources, results, reviewer labels, local counters and browser object URLs. This is not a secure erase guarantee for the device.
 - Local parsing helpers must clean temporary files on completion and error and enforce timeouts and bounded inputs. The local OCR adapter strips image metadata in memory and uses stdin/stdout rather than temporary image files.
 - Return generic parser/provider errors instead of source text, credentials or upstream response bodies.
 - Do not log request bodies, images, medication observations or credentials. A proxy, host or future telemetry integration needs its own review.

@@ -6,7 +6,10 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Request
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
-from .models import SourceDocument, ReconcileRequest
+from .models import SourceDocument, ReconcileRequest, ImageProcessingOptions, HumanReviewRequest
+from .review import save_review
+from .version import __version__
+from .provenance import signing_mode
 from .extraction import extract, text_observations, MAX_BYTES
 from .reconciliation import reconcile
 from .extractors import extractor_capabilities, MANIFEST
@@ -18,7 +21,7 @@ from fastapi.exceptions import RequestValidationError
 
 load_dotenv(Path(__file__).resolve().parent.parent/'.env', override=False)
 
-app=FastAPI(docs_url=None,redoc_url=None,telemetry={'auto_configure':False},title='MedLens',version='0.2.0',description='Local-first evidence-grounded medication-source comparison. Research prototype; no treatment decisions.')
+app=FastAPI(docs_url=None,redoc_url=None,telemetry={'auto_configure':False},title='MedLens',version=__version__,description='Local-first evidence-grounded medication-source comparison. Research prototype; no treatment decisions.')
 _capacity=threading.BoundedSemaphore(2)
 _rate_lock=threading.Lock()
 _rate={}
@@ -29,7 +32,7 @@ async def invalid_input(request,exc):
 
 @app.middleware('http')
 async def security(request:Request,call_next):
-    heavy=request.url.path in {'/api/extract','/api/reconcile'} and request.method=='POST'
+    heavy=request.url.path in {'/api/extract','/api/reconcile','/api/review'} and request.method=='POST'
     origin=request.headers.get('origin')
     if request.method in {'POST','PUT','PATCH'} and origin:
         try:
@@ -76,7 +79,7 @@ async def protected_response(request,call_next):
 
 @app.get('/api/health')
 async def health():
-    return {'status':'ok','version':'0.2.0',**extractor_capabilities(),'storage':'stateless','runtime':'python','comparison_features':['dose','duration','complex_regimen','signed_image_evidence'],'privacy':{'external_inference':'explicit_server_opt_in_only','browser_storage':'memory_only','source_receipts':'ephemeral_restart_requires_reextraction'},'demo_terminology':'curated synthetic-demo vocabulary; live RxNorm is optional'}
+    return {'status':'ok','version':__version__,**extractor_capabilities(),'storage':'stateless','runtime':'python','comparison_features':['dose','duration','complex_regimen','signed_image_evidence','human_transcription','region_ocr','layout_candidates'],'privacy':{'external_inference':'explicit_server_opt_in_only','browser_storage':'memory_only','source_receipts':signing_mode()},'demo_terminology':'curated synthetic-demo vocabulary; live RxNorm is optional'}
 
 def fixture_entries():
     try:
@@ -109,7 +112,7 @@ async def demo():
     return {'title':'Fictional discharge-to-home comparison','synthetic':True,'sources':[s.model_dump(mode='json') for s in sources],'observations':[o.model_dump() for s in sources for o in text_observations(s)],'terminology_mode':'demo'}
 
 @app.post('/api/extract')
-async def extract_api(source_id:str=Form(default=''),source_type:str=Form(default='manual'),label:str=Form(default='Medication source'),text:str=Form(default=''),file:UploadFile|None=File(default=None),extractor_provider:str|None=Form(default=None)):
+async def extract_api(source_id:str=Form(default=''),source_type:str=Form(default='manual'),label:str=Form(default='Medication source'),text:str=Form(default=''),file:UploadFile|None=File(default=None),extractor_provider:str|None=Form(default=None),image_options:str=Form(default='')):
     if extractor_provider is not None and extractor_provider not in {'mock','local_ocr'}:raise HTTPException(422,'Browser requests may select only mock or local_ocr; external inference cannot be enabled by a form.')
     if source_type not in ['discharge','bottle','manual','document']:raise HTTPException(422,'Unsupported source type.')
     if len(source_id)>100 or len(label)>250:raise HTTPException(422,'Source ID or label is too long.')
@@ -122,13 +125,21 @@ async def extract_api(source_id:str=Form(default=''),source_type:str=Form(defaul
         if len(data)>MAX_BYTES:raise HTTPException(413,'Upload exceeds the 8 MB limit.')
         if not data:raise HTTPException(422,'The uploaded file is empty.')
     if not text.strip() and not data:raise HTTPException(422,'Supply source text or a file.')
-    try:return await extract(source,data,file.filename if file else None,provider_name=extractor_provider)
+    try:options=ImageProcessingOptions.model_validate_json(image_options) if image_options else None
+    except ValueError:raise HTTPException(422,'Invalid image options. Choose a valid region, rotation and text layout.') from None
+    try:
+        return await extract(source,data,file.filename if file else None,provider_name=extractor_provider,image_options=options)
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
     except httpx.HTTPError as exc:raise HTTPException(503,'The extraction service is unavailable. Enter the visible source text or retry later.') from exc
     except Exception as exc:raise HTTPException(422,'The document could not be safely read. Upload a clear photo or enter source text.') from exc
 
 @app.post('/api/reconcile')
 async def reconcile_api(request:ReconcileRequest):return await reconcile(request)
+
+@app.post('/api/review')
+async def human_review(request:HumanReviewRequest):
+    try:return save_review(request)
+    except ValueError as exc:raise HTTPException(422,str(exc)) from exc
 
 FRONTEND=Path(__file__).resolve().parent.parent/'frontend'
 @app.get('/docs',include_in_schema=False)

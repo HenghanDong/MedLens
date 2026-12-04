@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-03",
+  "fresh_virtual_environment": true,
+  "locked_dependency_install": "succeeded from official PyPI using isolated pip",
+  "dependency_integrity": "pip check: no broken requirements found",
+  "source_tests": {
+    "passed": 243,
+    "warnings": 2,
+    "log": "artifacts/clean-environment-tests.txt"
+  },
+  "wheel": {
+    "name": "medlens_evidence-0.3.0-py3-none-any.whl",
+    "sha256": "efc1df077edf167a8b8e23a2dfc60040dd11a0fd0000810d1a5a6b1bdf81b204",
+    "installed_in_clean_environment": true,
+    "import_outside_source_directory": "passed; backend.version=0.3.0 and frequency normalization control"
+  },
+  "docker": "client present; daemon unavailable; build/run not verified",
+  "github": "draft release workflow prepared; no remote release run or publication claimed"
+}

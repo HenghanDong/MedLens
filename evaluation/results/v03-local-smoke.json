@@ -1,0 +1,45 @@
+{
+  "url": "http://127.0.0.1:8020",
+  "health": {
+    "status": "ok",
+    "version": "0.3.0",
+    "extractor_provider": "mock",
+    "paid_inference_enabled": false,
+    "vision_configured": false,
+    "mock_fixture_replay": true,
+    "arbitrary_image_reading": false,
+    "local_ocr_available": true,
+    "available_providers": [
+      "mock",
+      "local_ocr"
+    ],
+    "local_ocr_language": "eng",
+    "external_model_transmission": false,
+    "storage": "stateless",
+    "runtime": "python",
+    "comparison_features": [
+      "dose",
+      "duration",
+      "complex_regimen",
+      "signed_image_evidence",
+      "human_transcription",
+      "region_ocr",
+      "layout_candidates"
+    ],
+    "privacy": {
+      "external_inference": "explicit_server_opt_in_only",
+      "browser_storage": "memory_only",
+      "source_receipts": "ephemeral"
+    },
+    "demo_terminology": "curated synthetic-demo vocabulary; live RxNorm is optional"
+  },
+  "demo_comparison_status": 200,
+  "summary": {
+    "UNCERTAIN": 2,
+    "FREQUENCY_MISMATCH": 1,
+    "MATCH": 1
+  },
+  "text_extraction_status": 200,
+  "invalid_input_status": 422,
+  "passed": true
+}

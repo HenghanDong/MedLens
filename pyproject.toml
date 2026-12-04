@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medlens-evidence"
+dynamic = ["version", "dependencies"]
+description = "Local-first medication-source evidence comparison research prototype"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+
+[tool.setuptools.dynamic]
+version = {attr = "backend.version.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+packages = ["backend"]
+
+# The installed library exposes the core API models and comparison modules.
+# Run the full web application from the source release (frontend + datasets).

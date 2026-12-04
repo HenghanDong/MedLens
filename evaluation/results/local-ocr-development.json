@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:09:27.630455+00:00",
+  "generated_at": "2026-12-03T11:37:50.915421+00:00",
   "provider": "local_ocr",
   "engine": "tesseract 5.5.5",
   "corpus": "24 project-authored synthetic development images; NOT held out or clinical",

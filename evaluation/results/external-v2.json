@@ -1,0 +1,81 @@
+{
+  "engine": "tesseract 5.5.5",
+  "language": "eng",
+  "quality_gate_applied": false,
+  "missing_reviewed_images": [],
+  "generated_at": "2026-12-04T00:14:33.501003+00:00",
+  "manifest_sha256": "0709420258ac42f66a6883f2417418f2b8ea440f465288c2e180eff3c0210dd0",
+  "provider": "local_ocr",
+  "psm": 6,
+  "scope": "Small materialized subset only; 50-image target is incomplete. Page-based split provisional, NOT a leakage-safe or clinical heldout benchmark.",
+  "summary": {
+    "candidate_originals": 50,
+    "download_verified": 2,
+    "download_failed": 48,
+    "visually_reviewed": 2,
+    "evaluated_images": 2,
+    "split_candidates": {
+      "development": 43,
+      "test": 7
+    },
+    "target_fields": 2,
+    "transcript_hits": 0,
+    "structured_hits": 0,
+    "abstentions": 2
+  },
+  "cases": [
+    {
+      "case_id": "commons-191097693",
+      "split": "development",
+      "targets": {},
+      "transcript_hits": 0,
+      "structured_hits": 0,
+      "target_fields": 0,
+      "predicted_records": 0,
+      "abstained": true,
+      "negative_control": true,
+      "negative_control_passed": true,
+      "predicted_fields": [],
+      "ocr_transcript": "- rets~\n* = eS aN\n, Ee eRe\nWS org\n, xX ae\n; iy i"
+    },
+    {
+      "case_id": "commons-47603403",
+      "split": "development",
+      "targets": {
+        "drug_name_raw": "TRIMEBUTINA MALEATO",
+        "strength_raw": "100 mg"
+      },
+      "transcript_hits": 0,
+      "structured_hits": 0,
+      "target_fields": 2,
+      "predicted_records": 0,
+      "abstained": true,
+      "negative_control": false,
+      "negative_control_passed": null,
+      "predicted_fields": [],
+      "ocr_transcript": "TRIMEBUTINA\nane . &\n-_ $ : ' LL) VJ \u00a2 \u201d\n\u2018oem an\nJ I ee ,. | fF oe a a\n\u00b0 \u201d \u201cee\ngee et\nee\nj \u2018\nay\n* = re a TO eee oe ie i +3 os __ ay , \u201d i"
+    }
+  ],
+  "association_accuracy": {
+    "status": "NOT_MEASURED",
+    "reason": "No independently annotated full multi-record association gold; partial-field hits do not measure association correctness."
+  },
+  "human_corrections": {
+    "status": "NOT_MEASURED",
+    "reason": "No human usability study; human-assisted fields never counted as OCR success."
+  },
+  "by_split": {
+    "development": {
+      "evaluated_images": 2,
+      "target_fields": 2,
+      "transcript_hits": 0,
+      "structured_hits": 0
+    },
+    "test": {
+      "evaluated_images": 0,
+      "target_fields": 0,
+      "transcript_hits": 0,
+      "structured_hits": 0
+    }
+  }
+}

@@ -190,4 +190,4 @@ def test_api_docs_work_with_local_assets_under_strict_csp():
     assert 'src="/api-reference.js"' in page.text
     assert 'cdn.jsdelivr.net' not in page.text
     assert client.get('/api-reference.js').status_code==200
-    assert client.get('/openapi.json').json()['info']['version']=='0.2.0'
+    assert client.get('/openapi.json').json()['info']['version']=='0.3.0'

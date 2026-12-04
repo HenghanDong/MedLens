@@ -22,3 +22,7 @@ The fixture text can mention drug names and brand names to exercise terminology 
 ## Adding a real-image benchmark
 
 Every added image needs a manifest entry recording source, creator/permission basis, license or consent, redistribution status, capture conditions, annotation provenance, and development/test split. Images that cannot be redistributed must remain outside git and outside public reports. Anonymous-looking medical documents can still contain identifying information; absence of an obvious name is not permission to publish.
+
+The v0.3 screenshot `docs/screenshots/v03-image-workbench.jpg` includes a cropped preview of the public-domain Metformin carton photograph by User:Ash (Commons crop by Doc James), with the MedLens workbench interface. The other v0.3 screenshots show project-authored fictional fixtures. No patient documents appear in these screenshots.
+
+`datasets/external-v2/manifest.json` is a metadata/partial-annotation convenience sample of 50 public Commons candidates, each retaining its source author and license record. Original files are optional downloads under ignored `local-data/`; they are not Apache-2.0 assets or bundled with the source release. Only two were available and visually reviewed for the initial partial probe. See [EVALUATION_V2.md](docs/EVALUATION_V2.md) for incomplete scope and the absence of clinical or held-out validation. Downloading a pending image does not constitute privacy review or permission to reuse it beyond its own license.

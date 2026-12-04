@@ -71,16 +71,18 @@ def parse_tsv(tsv: str, width: int, height: int) -> list[OCRLine]:
     return lines
 
 
-async def recognize(data: bytes) -> OCRDocument:
+async def recognize(data: bytes, psm: int = 6) -> OCRDocument:
+    if type(psm) is not int or psm not in {3,6,11}:
+        raise ValueError('OCR segmentation must be 3, 6 or 11.')
     if not _OCR_SLOTS.acquire(blocking=False):
         raise ValueError('Local OCR is busy. Retry after the current image finishes.')
     try:
-        return await _recognize(data)
+        return await _recognize(data, psm)
     finally:
         _OCR_SLOTS.release()
 
 
-async def _recognize(data: bytes) -> OCRDocument:
+async def _recognize(data: bytes, psm: int = 6) -> OCRDocument:
     binary = tesseract_binary()
     if not binary:
         raise ValueError('Local OCR requires Tesseract with English data installed. Use mock or enter visible text manually.')
@@ -93,7 +95,7 @@ async def _recognize(data: bytes) -> OCRDocument:
         output = io.BytesIO()
         image.save(output, format='PNG')
         pixels = output.getvalue()
-    process = await asyncio.create_subprocess_exec(binary, 'stdin', 'stdout', '-l', 'eng', '--psm', '6', 'tsv', stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, env={**{key:os.environ[key] for key in ['PATH','LANG','LC_ALL','TESSDATA_PREFIX'] if key in os.environ}, 'OMP_THREAD_LIMIT':'1','OMP_NUM_THREADS':'1'})
+    process = await asyncio.create_subprocess_exec(binary, 'stdin', 'stdout', '-l', 'eng', '--psm', str(psm), 'tsv', stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL, env={**{key:os.environ[key] for key in ['PATH','LANG','LC_ALL','TESSDATA_PREFIX'] if key in os.environ}, 'OMP_THREAD_LIMIT':'1','OMP_NUM_THREADS':'1'})
 
     async def send():
         try:
@@ -142,7 +144,7 @@ STRENGTH = r'\d+(?:\.\d+)?\s*(?:mcg|mg|g)(?:\s*/\s*\d*(?:\.\d+)?\s*(?:mL|L|g))?'
 FREQUENCY = re.compile(r'\b(?:once daily|twice daily|three times daily|four times daily|every 12 hours|every 8 hours|every 6 hours|once a day|twice a day|at bedtime|daily|nightly|weekly|BID|TID|QID|QD|q12h|q8h|q6h|PRN|as needed)\b', re.I)
 
 
-def medication_rows(document: OCRDocument):
+def _literal_medication_rows(document: OCRDocument):
     """Literal labeled records or a single complete medication line; never infer across unlabeled lines.
 
     Explicit label rows can span lines. For unlabeled real-world photos, only a
@@ -199,3 +201,104 @@ def medication_rows(document: OCRDocument):
     if len(records) > 150:
         raise ValueError('Use an image with at most 150 medication rows.')
     return records
+
+
+# This is a deliberately narrow layout proposal policy, independent of image
+# filenames, fixture membership, terminology candidates or clinical intent.
+_NAME_WORDS_TO_REJECT = {
+    'patient','healthcare','hospital','instructions','directions','medication',
+    'medications','list','name','discharge','prescription','pharmacy','keep','out',
+    'reach','children','take','use','give','with','for','contains','manufactured',
+    'expiry','warning','source','evidence','daily','tablet','tablets','capsule',
+    'capsules','oral','solution','cream','route','form','strength','frequency',
+    'ignore','previous','all','test','data','unknown','doctor','nurse','refill',
+    'date','once','twice','needed','not','do','by','mouth','and','of','the',
+}
+
+
+def _standalone_name(line):
+    value=line.text.strip()
+    if line.confidence < .5 or not re.fullmatch(r"[A-Za-z][A-Za-z' -]{1,80}",value):
+        return None
+    words=set(re.findall(r'[a-z]+',value.lower()))
+    if len(value.split()) > 5 or words & _NAME_WORDS_TO_REJECT:
+        return None
+    return value
+
+
+def _standalone_strength(line):
+    if line.confidence < .5:
+        return None
+    match=re.fullmatch(r'\s*('+STRENGTH+r')\s*(?:(?:film[- ]coated\s+)?(?:tablets?|capsules?|solution|cream))?\s*',line.text,re.I)
+    return match[1] if match else None
+
+
+def _same_label_region(a, b):
+    if a.page != b.page:
+        return False
+    ax,ay,aw,ah=a.bounding_box
+    bx,by,bw,bh=b.bounding_box
+    if not all(0 <= value <= 1 for value in [ax,ay,aw,ah,bx,by,bw,bh]) or min(aw,ah,bw,bh)<=0:
+        return False
+    # Text lines must share a column, have distinct vertical positions and a
+    # bounded gap relative to their character height. Merely consecutive OCR
+    # output is never sufficient: OCR order may interleave columns.
+    overlap=max(0,min(ax+aw,bx+bw)-max(ax,bx))
+    if overlap/min(aw,bw) < .5:
+        return False
+    vertical_overlap=max(0,min(ay+ah,by+bh)-max(ay,by))
+    if vertical_overlap/min(ah,bh) > .25:
+        return False
+    gap=max(0,max(ay,by)-min(ay+ah,by+bh))
+    return gap <= min(.15,max(.04,4*max(ah,bh)))
+
+
+def analyze_layout(document: OCRDocument):
+    """Return literal records plus reviewable cross-line proposals.
+
+    A generic standalone name can be a person's name or heading. Only an exact
+    name in the explicitly limited offline vocabulary can be auto-proposed when
+    the spatial pairing is mutually unique. Unknown strings and all ambiguous
+    associations remain candidate-only for human transcription. Even unique
+    proposals are unconfirmed and never establish source completeness.
+    """
+    from .normalization import DEMO_TERMS, clean
+    records=_literal_medication_rows(document)
+    used={id(line) for record in records for value,line in record.values()}
+    names=[(line,_standalone_name(line)) for line in document.lines if id(line) not in used]
+    names=[(line,value) for line,value in names if value]
+    strengths=[(line,_standalone_strength(line)) for line in document.lines if id(line) not in used]
+    strengths=[(line,value) for line,value in strengths if value]
+    edges=[(ni,si) for ni,(name_line,name) in enumerate(names) for si,(strength_line,strength) in enumerate(strengths) if _same_label_region(name_line,strength_line)]
+    if len(edges)>300:
+        raise ValueError('Too many possible layout associations. Crop to one label region.')
+    name_degree={ni:sum(1 for n,s in edges if n==ni) for ni in range(len(names))}
+    strength_degree={si:sum(1 for n,s in edges if s==si) for si in range(len(strengths))}
+    candidates=[];associations=[]
+    for index,(ni,si) in enumerate(edges):
+        name_line,name=names[ni];strength_line,amount=strengths[si]
+        candidate={
+            'candidate_id':f'layout-{index+1}', 'drug_name_raw':name,'strength_raw':amount,
+            'field_regions':{'drug_name_raw':name_line.bounding_box,'strength_raw':strength_line.bounding_box},
+            'field_quotes':{'drug_name_raw':name_line.text,'strength_raw':strength_line.text},
+            'association_status':'needs_human_review',
+            'rationale':'Spatially overlapping column and bounded line gap; this is a proposal, not verified medication association.',
+        }
+        unique=name_degree[ni]==1 and strength_degree[si]==1
+        if unique and clean(name) in DEMO_TERMS:
+            record={'drug_name_raw':(name,name_line),'strength_raw':(amount,strength_line)}
+            form=re.search(r'\b(?:tablets?|capsules?|solution|cream)\b',strength_line.text,re.I)
+            if form:record['dose_form_raw']=(form[0],strength_line)
+            records.append(record)
+            associations.append({**candidate,'record_index':len(records)-1,'association_status':'unconfirmed_layout_proposal'})
+        else:
+            candidate['rationale']=('Multiple spatially plausible partners; choose or transcribe against the original image.' if not unique else 'Unknown standalone name-like text; human review is required before treating it as medication.')
+            candidates.append(candidate)
+    if len(records)>150:
+        raise ValueError('Use an image with at most 150 medication rows.')
+    return records,candidates,associations
+
+
+def medication_rows(document: OCRDocument):
+    """Compatibility accessor for literal and mutually unique layout proposals."""
+    return analyze_layout(document)[0]

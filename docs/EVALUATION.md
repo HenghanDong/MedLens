@@ -1,11 +1,12 @@
-# Current evaluation — 2026-12-01
+# Current evaluation — 2026-12-03
 
-See [the Chinese upgrade report](LONGTERM_REPORT.zh-CN.md) for the current functional scope and verification. The October snapshot below is historical.
+See [the v0.3 Chinese report](V03_REPORT.zh-CN.md) for the current functional scope and verification. The October snapshot below is historical.
 
 - Local OCR actually ran on 24 synthetic development images; 18 legible cases yielded 16 exact case-field matches. Names 20/25, strength 19/23, frequency 18/22. Six partial/unreliable cases are stress observations, outside legible-field denominators. This is not a held-out or clinical benchmark.
 - Three licensed public photos: transcript 2/4 visible name/strength targets, structured provider 0/4, full API 0/4, requests 3/3 complete, loose-pill negative 1/1 abstain. This is an explicit real-world limitation, not a passing extraction accuracy result. See `real-images-smoke.json`.
 - Independent deterministic safety evaluation 16/16: 12 risk cases and 4 agreement controls; false assured matches 0/12. See `longterm-safety.json`.
-- Current canonical tests, local OCR integration, upload security and browser workflow were run; exact counts and provenance are in the report and `longterm-verification.json`.
+- Canonical v0.3 regression suite: 243 passed; frozen Worker: 47 passed. See `v03-python-tests.txt`, `v03-worker-tests.txt` and `v03-local-smoke.json`. Local OCR/layout and independent human-review adversarial checks are included. Browser recovery tests are described in BROWSER_QA.md.
+- The v0.3 real-image expansion and incomplete download/annotation denominators are documented separately in [EVALUATION_V2.md](EVALUATION_V2.md); a 50-entry candidate manifest is not 50 evaluated images.
 - Mock replay 24/24, unknown abstention 3/3, pairs 12/12, core 34/34 and legacy parity 34/34 remain software contracts, not recognition accuracy.
 
 ## Historical October evaluation

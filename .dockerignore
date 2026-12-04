@@ -6,3 +6,15 @@ __pycache__
 .pytest_cache
 node_modules
 sites
+.runtime312
+artifacts
+output
+tmp
+private-data
+local-data
+.ocr-cache
+submission
+*.egg-info
+
+build/
+dist/

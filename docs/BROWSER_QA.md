@@ -22,3 +22,17 @@ The full harness passed against the real local server hosting `sites/medlens/wor
 ## Final canonical and public runs
 
 The same eight browser check groups subsequently passed against the canonical Python API at `http://127.0.0.1:8001` and the actual public URL. Python screenshots/results are preserved under `docs/screenshots/python/`; the top-level screenshots and `qa-results.json` are from the public deployed adapter. These runs include actual pasted-text extraction; image/model success remains unmeasured.
+
+
+## 2026-12-03 — canonical Python v0.3 manual browser checks
+
+Executed against localhost:8020 with real in-app-browser interactions. These are automated software QA actions, not participant results or clinical validation.
+
+- Public licensed Metformin carton → segmentation 3 → zero auto records, two manual association alternatives → select an alternative → save a clearly labeled QA human transcription.
+- Locate strength region → spacing correction → second save. Original values and two linked audit events remained inspectable. The downloaded JSON contained two events and an UNCERTAIN finding with `self_reported_human_transcription` and null confidence.
+- Full original → top 70% crop, 90-degree clockwise rotation, segmentation 11 → reread completed, zero automatic observations. Previous reviewed source archived; original upload retained for another read.
+- Caught and fixed receipt rejection after JavaScript changes numeric `1.0` to `1`; added a JSON numeric-roundtrip regression that also rejects a changed fractional coordinate.
+- Reload → fictional demo → review six observations → compare: one frequency difference, two uncertain findings and one source agreement. No current-treatment decision appeared.
+- Added bottle fixture → inspect strength: fields and highlighted original appear side by side on desktop; narrow 390-pixel viewport puts evidence above fields. DOM width 390, content width 390 (no horizontal overflow). Reset viewport after checking.
+
+Local screenshots and downloaded QA export are under ignored `artifacts/v3-*`; they contain public/fictional samples only. Older browser automation scripts describe historical checks and are not a substitute for this run.

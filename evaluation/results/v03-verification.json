@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-03T11:47:22.346717+00:00",
+  "version": "0.3.0",
+  "scope": "Local software verification, not clinical validation or participant study",
+  "python_tests": {
+    "passed": 243,
+    "warnings": 2,
+    "artifact": "v03-python-tests.txt"
+  },
+  "frozen_worker_tests": {
+    "passed": 47,
+    "artifact": "v03-worker-tests.txt"
+  },
+  "legacy_parity": {
+    "passed": 34,
+    "cases": 34
+  },
+  "synthetic_reconciliation": {
+    "passed": 34,
+    "cases": 34
+  },
+  "synthetic_safety": {
+    "passed": 16,
+    "cases": 16,
+    "false_assured_matches": 0
+  },
+  "mock_image_contract": {
+    "passed": 24,
+    "cases": 24,
+    "unknown_abstentions": 3,
+    "unknown_images": 3,
+    "comparison_pairs_passed": 12,
+    "comparison_pairs": 12
+  },
+  "browser_qa": "docs/BROWSER_QA.md#2026-12-03--canonical-python-v03-manual-browser-checks",
+  "local_api_smoke": "v03-local-smoke.json",
+  "paid_external_inference_calls": 0,
+  "docker_build_run": "not verified: daemon unavailable",
+  "github_remote_release": "not executed: no configured remote",
+  "human_study": "protocol only; no participants",
+  "remaining_data_scope": "50 candidate entries; downloaded/annotated/evaluated denominators must be read from external-v2 results, not inferred from manifest size",
+  "finalized_on": "2026-12-04",
+  "fresh_install": "install-release-v03.json",
+  "external_image_evaluation": "external-v2.json"
+}

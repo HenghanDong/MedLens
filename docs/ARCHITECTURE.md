@@ -1,6 +1,6 @@
 # MedLens architecture
 
-Updated for the long-term project on 2026-12-01. Python is the single canonical runtime for new features. Archived Worker behavior is deliberately separate.
+Updated for the long-term project on 2026-12-03. Python is the single canonical runtime for new features. Archived Worker behavior is deliberately separate.
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ Sources retain source IDs, type, capture time, source date when known, and prove
 
 Raw product strength is distinct from dose quantity: `500 mg per tablet` is not the same field as `take two tablets`. Concentration is distinct from its numerator. Complex schedules must not be flattened into a single confident daily count. Missing data or unreadable source regions cannot establish absence of a medication.
 
-Human confirmation allows comparison; it does not establish clinical correctness. The verification layer requires literal text anchors and medication-name co-occurrence for text evidence. Image evidence additionally needs the current process’s signed source/observation ledger and OCR line location or explicit synthetic fixture provenance. The optional model adapter remains review-only, even with OCR anchors, because cross-medication association is not established. These integrity checks do not establish OCR or clinical correctness.
+Human confirmation allows comparison; it does not establish clinical correctness. The verification layer requires literal text anchors and medication-name co-occurrence for text evidence. Image evidence additionally needs the signed source/observation ledger (ephemeral per process by default, or a configured shared signing key) and OCR line location or explicit synthetic fixture provenance. The optional model adapter remains review-only, even with OCR anchors, because cross-medication association is not established. These integrity checks do not establish OCR or clinical correctness.
 
 ## Terminology and deterministic comparison
 
@@ -60,3 +60,15 @@ The Worker under `sites/medlens/` is the October 2026 offline demonstration. It 
 Python 3.12, locked Python dependencies, optional separately installed Tesseract, and source-level tests form the local development path. CI runs paid-API-free tests, synthetic evaluation release gates, local OCR integration checks, and legacy artifact checks. A workflow file is not evidence of a completed remote CI run; results must be tied to an actual execution and revision.
 
 Clinical evaluation, real-world camera diversity and specialist workflow review remain separate from these software checks.
+
+## Image recovery and spatial proposals (v0.3)
+
+The image workbench retains the original upload in browser memory, crops in original-image coordinates and applies clockwise rotation. Server-side EXIF normalization, cropping and rotation produce a new source with its own image hash and signed transform metadata. Previous active sources are archived in the JSON export; at most 20 versions are retained. `parent_source_id` is a client-provided navigation link, not authenticated lineage. Reload or Clear all sources removes browser-session state; exported files remain on the device.
+
+Tesseract segmentation 6 remains the default; 3 and 11 are explicit alternatives. Nearby, horizontally overlapping name/strength lines may generate an unconfirmed spatial proposal only when the name is uniquely supported by the small curated vocabulary. Ambiguous or unknown combinations become manual-review alternatives. Literal quotes and regions remain available; an alternative is not an accepted medication identity. OCR output never establishes document completeness.
+
+## Human transcription and integrity
+
+`POST /api/review` records a self-reported reviewer label, reason, UTC timestamp, original machine fields, previous human fields, latest fields and image regions. Each populated image field requires a valid region. Original extraction evidence remains separate. Signed history is append-only within the submitted source chain; this application has no durable authenticated audit database and cannot prevent someone discarding an entire session or claiming another identity.
+
+Comparison uses the latest signed human ledger only for the exact reviewed values and evidence. Findings carry `self_reported_human_transcription`; their confidence is null. This distinguishes an asserted reading from measured OCR accuracy and clinical verification. Selected rectangles assert where the reviewer looked; they do not prove semantic support. Restarting an ephemeral signer invalidates previous receipts; configured deployments must share and protect `MEDLENS_EVIDENCE_SIGNING_KEY`. See DEPLOYMENT.md for rotation and multiworker behavior.

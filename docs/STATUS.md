@@ -1,4 +1,4 @@
-> Historical competition snapshot. Current long-term implementation and exact limits: [2026-12-01 report](LONGTERM_REPORT.zh-CN.md).
+> Historical competition snapshot. Current long-term implementation and exact limits: [2026-12-04 v0.3 report](V03_REPORT.zh-CN.md). The remainder of this page is historical and does not describe the current Python service.
 
 # Project status
 

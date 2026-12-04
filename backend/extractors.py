@@ -73,8 +73,9 @@ class LocalOCRMedicationExtractor:
     provider_name = 'local_ocr'
 
     async def extract(self, source, data, fmt):
-        from .ocr import recognize, medication_rows
-        document = await recognize(data)
+        from .ocr import recognize, analyze_layout
+        segmentation=source.metadata.get('ocr_segmentation',6)
+        document = await recognize(data, psm=segmentation)
         metadata = {
             'provider':'local_ocr', 'extractor_provider':'local_ocr',
             'extraction_kind':'local_ocr', 'evidence_origin':'ocr', 'mock':False,
@@ -85,8 +86,10 @@ class LocalOCRMedicationExtractor:
             ], 'bbox_format':'normalized_xywh','image_width':document.width,
             'image_height':document.height, 'ocr_engine':'tesseract', 'ocr_language':'eng',
         }
+        records,candidates,associations=analyze_layout(document)
+        metadata.update({'ocr_segmentation':segmentation,'layout_candidates':candidates,'layout_associations':associations})
         observations = []
-        for record in medication_rows(document):
+        for record_index,record in enumerate(records):
             # Parse literal dose/duration fragments separately from product strength.
             if 'instruction_raw' in record:
                 from .regimen import instruction_fragments
@@ -98,10 +101,18 @@ class LocalOCRMedicationExtractor:
             evidence = [Evidence(source_id=source.source_id,field=field,original_text=line.text,
                 confidence=line.confidence,image_reference=source.source_id,page=1,
                 bounding_box=line.bounding_box,kind='ocr') for field,(value,line) in record.items()]
-            observations.append(MedicationObservation(source_id=source.source_id,
-                confidence=min(line.confidence for value,line in record.values()),evidence=evidence,**values))
+            observation=MedicationObservation(source_id=source.source_id,
+                confidence=min(line.confidence for value,line in record.values()),evidence=evidence,**values)
+            observations.append(observation)
+            for association in associations:
+                if association['record_index']==record_index:
+                    association['observation_id']=observation.observation_id
         issues = ['Local OCR is fallible. Check the highlighted source for every field; a score is not a medical accuracy probability.',
                   'Only English printed labels and conservative literal patterns are supported. Missing or unparsed text remains in the transcript. Source coverage is incomplete.']
+        if candidates:
+            issues.append('Layout associations are ambiguous or contain an unknown name. Review candidates against the original image; they were not silently combined into medication records.')
+        if associations:
+            issues.append('Cross-line fields were linked only as unconfirmed layout proposals. Check their highlighted image regions before confirming.')
         if not observations:
             issues.append('No supported medication record was parsed. Review the OCR transcript and enter the visible fields manually.')
         return ExtractionResult(observations,'local_ocr',issues,metadata)
